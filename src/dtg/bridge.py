@@ -52,17 +52,33 @@ class Store:
             return ids, l2n(z)
         return self.get(("text", dataset), load)
 
-    def train(self, enc, seed):
-        """Gap/residual on training pairs ("delta", "gap", "resid", "ratio"), the training mean
-        ("mu", for C3) and a fixed subsample of training vectors ("bank", for CSLS)."""
+    def train_items(self, enc, seed):
+        """Every training item of this encoder's modality, projected ("x"), plus caption links:
+        "rows"/"text_item" pair each kept caption row of the anchor text with its item, and
+        "first" is each item's first caption row by row order (-1 if it has none).
+        Caption vectors themselves stay in anchor_text() so they are held in memory once."""
         def compute():
             m = modality_of(enc)
             item_ids, feats = load_features(self.cfg, enc, TRAIN[m], m)
             x = self.to_space(enc, seed, feats)
-            text_ids, z = self.anchor_text(TRAIN[m])
+            text_ids, _ = self.anchor_text(TRAIN[m])
             index = {k: i for i, k in enumerate(item_ids)}
-            keep = np.array([k in index for k in text_ids])
-            st = gap_stats(x, z[keep], np.array([index[k] for k in text_ids[keep]]))
+            rows = np.array([r for r, k in enumerate(text_ids) if k in index])
+            text_item = np.array([index[text_ids[r]] for r in rows])
+            first = np.full(len(x), -1)
+            first[text_item[::-1]] = rows[::-1]          # assignment in reverse: the first row wins
+            return {"ids": item_ids, "x": x, "rows": rows, "text_item": text_item, "first": first,
+                    "dataset": TRAIN[m]}
+        return self.get(("items", enc, seed), compute)
+
+    def train(self, enc, seed):
+        """Gap/residual on training pairs ("delta", "gap", "resid", "ratio"), the training mean
+        ("mu", for C3) and a fixed subsample of training vectors ("bank", for CSLS)."""
+        def compute():
+            it = self.train_items(enc, seed)
+            x = it["x"]
+            z = self.anchor_text(it["dataset"])[1]
+            st = gap_stats(x, z[it["rows"]], it["text_item"])
             st["mu"] = x.mean(0)
             rows = np.random.default_rng(0).choice(len(x), size=min(BANK_SIZE, len(x)), replace=False)
             st["bank"] = x[np.sort(rows)]            # same rows for every seed, so banks can be averaged
