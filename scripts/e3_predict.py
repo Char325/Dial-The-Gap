@@ -52,8 +52,9 @@ BEST_LAMBDA_TOL = 0.2
 
 
 # ----------------------------------------------------------------------------- pseudo-pairs
-def pseudo_pairs(S, q_enc, q_seed, p_enc, p_seed, rule):
-    """Training queries of one modality and simulated (P1) or caption-matched (P2) partners."""
+def pseudo_pairs(S, q_enc, q_seed, p_enc, p_seed, rule, alpha=1.0):
+    """Training queries of one modality and simulated (P1) or caption-matched (P2) partners.
+    alpha scales P1's residual (E3b's P1m); alpha = 1 is E3's P1 exactly."""
     Qi, Pi, Pst = S.train_items(q_enc, q_seed), S.train_items(p_enc, p_seed), S.train(p_enc, p_seed)
     zQ, zP = S.anchor_text(Qi["dataset"])[1], S.anchor_text(Pi["dataset"])[1]
     rng = np.random.default_rng(SEED)
@@ -65,7 +66,7 @@ def pseudo_pairs(S, q_enc, q_seed, p_enc, p_seed, rule):
     if rule == "P1":
         js = rng.choice(p_pool, size=len(items), replace=True)
         r = (Pi["x"][js] - zP[Pi["first"][js]]) - Pst["delta"]
-        p = l2n(zq + Pst["delta"] + r)
+        p = l2n(zq + Pst["delta"] + (r if alpha == 1.0 else alpha * r))
     else:                                                     # P2: nearest caption in the partner modality
         zp_first = zP[Pi["first"][p_pool]]
         best = np.empty(len(items), dtype=int)
