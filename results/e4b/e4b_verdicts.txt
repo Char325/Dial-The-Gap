@@ -1,0 +1,13 @@
+
+================ E4b verdicts (pre-registered, exploratory) ================
+  clipB32_laionclap                  image->audio  R@10 21.79 -> 22.83 | hub overlap 0.04 | old-hub slots  5.1% ->  3.0% | penalty~N10 ρ +0.62 | rescued  39.8 lost  29.4 per pool, 11.8% from antihubs (base 11.2%) | rescued with old hub in plain top10 27.8% (all 32.1%)
+  clipB32_laionclap                  audio->image  R@10 21.81 -> 22.47 | hub overlap 0.43 | old-hub slots  8.3% ->  6.0% | penalty~N10 ρ +0.71 | rescued  39.4 lost  32.7 per pool, 19.1% from antihubs (base 17.1%) | rescued with old hub in plain top10 24.3% (all 34.5%)
+  clipB32_laionclap (native image)   image->audio  R@10 21.35 -> 21.90 | hub overlap 0.22 | old-hub slots  7.0% ->  4.8% | penalty~N10 ρ +0.47 | rescued  39.2 lost  33.7 per pool, 11.1% from antihubs (base 12.4%) | rescued with old hub in plain top10 41.2% (all 43.6%)
+  clipB32_laionclap (native image)   audio->image  R@10 21.56 -> 23.57 | hub overlap 0.55 | old-hub slots 12.2% ->  6.7% | penalty~N10 ρ +0.81 | rescued  47.9 lost  27.8 per pool, 23.2% from antihubs (base 23.5%) | rescued with old hub in plain top10 34.9% (all 37.3%)
+  clipL14_laionclap                  image->audio  R@10 24.11 -> 24.99 | hub overlap 0.17 | old-hub slots  5.4% ->  3.3% | penalty~N10 ρ +0.60 | rescued  44.1 lost  35.3 per pool, 13.0% from antihubs (base  9.5%) | rescued with old hub in plain top10 31.8% (all 31.3%)
+  clipL14_laionclap                  audio->image  R@10 23.73 -> 25.02 | hub overlap 0.44 | old-hub slots  9.2% ->  6.5% | penalty~N10 ρ +0.73 | rescued  45.9 lost  33.0 per pool, 21.8% from antihubs (base 16.6%) | rescued with old hub in plain top10 17.1% (all 30.6%)
+
+F1 hubs replaced (overlap < 0.5):                 5/6 -> PASS
+F2 old hubs demoted (slot share at least halved): 0/6 -> FAIL
+F3 training penalty predicts test hubs (ρ ≥ 0.5): 5/6 -> FAIL
+F4 rescues come from antihubs (≥ 2× base rate):  0/6 -> FAIL
