@@ -1,0 +1,253 @@
+config,seed,direction,setting,dial,k,mode,lambda,csls,R@1,R@5,R@10
+clipB32_laionclap,0,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.74,14.5,22.160000000000004
+clipB32_laionclap,0,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,True,4.62,14.16,22.6
+clipB32_laionclap,0,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.48,14.459999999999999,21.5
+clipB32_laionclap,0,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.4,14.219999999999999,22.36
+clipB32_laionclap,0,image->audio,mean|both|0.4,mean,,both,0.4,False,4.72,14.179999999999998,22.160000000000004
+clipB32_laionclap,0,image->audio,mean|both|0.4,mean,,both,0.4,True,4.64,14.5,23.0
+clipB32_laionclap,0,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.140000000000001,14.16,22.060000000000002
+clipB32_laionclap,0,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.6,14.180000000000001,22.160000000000004
+clipB32_laionclap,0,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.9799999999999995,14.439999999999998,22.18
+clipB32_laionclap,0,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.62,14.6,22.96
+clipB32_laionclap,0,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.659999999999999,14.020000000000001,22.080000000000002
+clipB32_laionclap,0,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,True,4.8,14.4,22.660000000000004
+clipB32_laionclap,0,image->audio,plain|none|0.0,plain,,none,0.0,False,4.72,14.179999999999998,22.040000000000003
+clipB32_laionclap,0,image->audio,plain|none|0.0,plain,,none,0.0,True,4.84,14.3,22.979999999999997
+clipB32_laionclap,0,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.38,14.74,22.1
+clipB32_laionclap,0,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,True,4.359999999999999,14.84,22.779999999999998
+clipB32_laionclap,0,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.22,14.579999999999998,22.34
+clipB32_laionclap,0,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.159999999999999,14.439999999999998,22.02
+clipB32_laionclap,0,audio->image,mean|both|0.4,mean,,both,0.4,False,4.38,14.0,21.92
+clipB32_laionclap,0,audio->image,mean|both|0.4,mean,,both,0.4,True,4.700000000000001,14.419999999999998,22.380000000000003
+clipB32_laionclap,0,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.26,14.14,21.740000000000002
+clipB32_laionclap,0,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.359999999999999,14.280000000000001,21.759999999999998
+clipB32_laionclap,0,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.4,14.940000000000001,22.94
+clipB32_laionclap,0,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.4,14.739999999999998,22.7
+clipB32_laionclap,0,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.5200000000000005,14.420000000000002,21.88
+clipB32_laionclap,0,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,True,4.4399999999999995,14.48,22.299999999999997
+clipB32_laionclap,0,audio->image,plain|none|0.0,plain,,none,0.0,False,4.5600000000000005,14.580000000000002,22.1
+clipB32_laionclap,0,audio->image,plain|none|0.0,plain,,none,0.0,True,4.5600000000000005,14.539999999999997,22.580000000000002
+clipB32_laionclap,1,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.779999999999999,14.26,22.22
+clipB32_laionclap,1,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,True,4.540000000000001,14.34,22.619999999999997
+clipB32_laionclap,1,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.42,14.080000000000002,21.66
+clipB32_laionclap,1,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.199999999999999,14.1,21.92
+clipB32_laionclap,1,image->audio,mean|both|0.4,mean,,both,0.4,False,4.5200000000000005,14.26,21.940000000000005
+clipB32_laionclap,1,image->audio,mean|both|0.4,mean,,both,0.4,True,4.380000000000001,14.559999999999997,23.4
+clipB32_laionclap,1,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.0600000000000005,14.199999999999998,21.86
+clipB32_laionclap,1,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.26,14.559999999999999,22.04
+clipB32_laionclap,1,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.6,14.379999999999999,22.1
+clipB32_laionclap,1,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.359999999999999,14.8,23.020000000000003
+clipB32_laionclap,1,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.6,13.86,22.160000000000004
+clipB32_laionclap,1,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,True,4.46,14.440000000000001,23.380000000000003
+clipB32_laionclap,1,image->audio,plain|none|0.0,plain,,none,0.0,False,4.54,14.040000000000001,21.98
+clipB32_laionclap,1,image->audio,plain|none|0.0,plain,,none,0.0,True,4.640000000000001,14.52,23.139999999999997
+clipB32_laionclap,1,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.38,14.579999999999998,21.74
+clipB32_laionclap,1,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,True,4.5600000000000005,15.0,22.62
+clipB32_laionclap,1,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.359999999999999,14.440000000000001,22.42
+clipB32_laionclap,1,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.0,14.64,21.96
+clipB32_laionclap,1,audio->image,mean|both|0.4,mean,,both,0.4,False,4.32,14.4,21.54
+clipB32_laionclap,1,audio->image,mean|both|0.4,mean,,both,0.4,True,4.58,14.779999999999998,22.439999999999998
+clipB32_laionclap,1,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.3,14.239999999999998,21.6
+clipB32_laionclap,1,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.159999999999999,14.279999999999998,21.82
+clipB32_laionclap,1,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.48,14.8,22.66
+clipB32_laionclap,1,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.28,14.7,22.680000000000003
+clipB32_laionclap,1,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.4,14.339999999999998,22.060000000000002
+clipB32_laionclap,1,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,True,4.42,14.76,22.8
+clipB32_laionclap,1,audio->image,plain|none|0.0,plain,,none,0.0,False,4.58,14.52,21.84
+clipB32_laionclap,1,audio->image,plain|none|0.0,plain,,none,0.0,True,4.5600000000000005,14.780000000000001,22.9
+clipB32_laionclap,2,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.379999999999999,14.4,21.76
+clipB32_laionclap,2,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,True,4.36,14.459999999999999,21.94
+clipB32_laionclap,2,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.220000000000001,13.719999999999999,21.1
+clipB32_laionclap,2,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.0200000000000005,13.88,21.36
+clipB32_laionclap,2,image->audio,mean|both|0.4,mean,,both,0.4,False,4.340000000000001,13.919999999999998,21.439999999999998
+clipB32_laionclap,2,image->audio,mean|both|0.4,mean,,both,0.4,True,4.6,14.120000000000001,22.560000000000002
+clipB32_laionclap,2,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,False,3.96,13.9,21.34
+clipB32_laionclap,2,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.22,14.059999999999999,21.64
+clipB32_laionclap,2,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.5,14.36,21.5
+clipB32_laionclap,2,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.3,14.26,22.06
+clipB32_laionclap,2,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.16,13.84,21.139999999999997
+clipB32_laionclap,2,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,True,4.52,14.059999999999999,22.5
+clipB32_laionclap,2,image->audio,plain|none|0.0,plain,,none,0.0,False,4.359999999999999,13.780000000000001,21.339999999999996
+clipB32_laionclap,2,image->audio,plain|none|0.0,plain,,none,0.0,True,4.499999999999999,13.959999999999999,22.359999999999996
+clipB32_laionclap,2,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.340000000000001,14.52,21.54
+clipB32_laionclap,2,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,True,4.24,14.899999999999997,22.440000000000005
+clipB32_laionclap,2,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.38,14.379999999999999,21.78
+clipB32_laionclap,2,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,True,3.8200000000000003,14.260000000000002,21.4
+clipB32_laionclap,2,audio->image,mean|both|0.4,mean,,both,0.4,False,4.16,14.14,21.6
+clipB32_laionclap,2,audio->image,mean|both|0.4,mean,,both,0.4,True,4.380000000000001,14.1,21.86
+clipB32_laionclap,2,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.4399999999999995,13.7,21.300000000000004
+clipB32_laionclap,2,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.16,13.48,21.28
+clipB32_laionclap,2,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.5,14.6,21.939999999999998
+clipB32_laionclap,2,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.3,14.2,22.26
+clipB32_laionclap,2,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.160000000000001,14.040000000000001,21.800000000000004
+clipB32_laionclap,2,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,True,4.339999999999999,14.02,22.020000000000003
+clipB32_laionclap,2,audio->image,plain|none|0.0,plain,,none,0.0,False,4.36,14.080000000000002,21.479999999999997
+clipB32_laionclap,2,audio->image,plain|none|0.0,plain,,none,0.0,True,4.34,13.98,21.94
+clipB32_laionclap (native image),0,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,False,3.7400000000000007,12.959999999999999,20.28
+clipB32_laionclap (native image),0,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,True,3.6400000000000006,12.680000000000001,20.240000000000002
+clipB32_laionclap (native image),0,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,False,3.72,12.48,19.5
+clipB32_laionclap (native image),0,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,True,3.3800000000000003,12.580000000000002,19.139999999999997
+clipB32_laionclap (native image),0,image->audio,mean|both|0.4,mean,,both,0.4,False,3.8199999999999994,13.8,21.419999999999998
+clipB32_laionclap (native image),0,image->audio,mean|both|0.4,mean,,both,0.4,True,3.9800000000000004,14.1,22.3
+clipB32_laionclap (native image),0,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,False,3.7800000000000002,13.16,20.6
+clipB32_laionclap (native image),0,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,True,3.6799999999999997,13.040000000000001,20.32
+clipB32_laionclap (native image),0,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,False,3.9,13.080000000000002,20.360000000000003
+clipB32_laionclap (native image),0,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,True,3.7199999999999998,13.219999999999999,20.419999999999998
+clipB32_laionclap (native image),0,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.04,13.640000000000004,21.66
+clipB32_laionclap (native image),0,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,True,4.08,13.780000000000001,21.8
+clipB32_laionclap (native image),0,image->audio,plain|none|0.0,plain,,none,0.0,False,3.6399999999999997,13.420000000000002,21.220000000000002
+clipB32_laionclap (native image),0,image->audio,plain|none|0.0,plain,,none,0.0,True,4.02,13.679999999999998,22.080000000000002
+clipB32_laionclap (native image),0,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.839999999999999,14.280000000000001,21.639999999999997
+clipB32_laionclap (native image),0,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,True,5.04,15.02,22.48
+clipB32_laionclap (native image),0,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.859999999999999,14.840000000000003,22.64
+clipB32_laionclap (native image),0,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.76,15.2,22.42
+clipB32_laionclap (native image),0,audio->image,mean|both|0.4,mean,,both,0.4,False,4.5200000000000005,15.12,22.419999999999998
+clipB32_laionclap (native image),0,audio->image,mean|both|0.4,mean,,both,0.4,True,5.08,15.959999999999999,24.38
+clipB32_laionclap (native image),0,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.540000000000001,14.76,21.96
+clipB32_laionclap (native image),0,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.62,15.3,23.0
+clipB32_laionclap (native image),0,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.94,14.939999999999998,22.800000000000004
+clipB32_laionclap (native image),0,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,True,5.1,15.819999999999999,23.74
+clipB32_laionclap (native image),0,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.92,15.02,22.2
+clipB32_laionclap (native image),0,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,True,4.72,15.559999999999999,23.9
+clipB32_laionclap (native image),0,audio->image,plain|none|0.0,plain,,none,0.0,False,4.72,14.84,21.98
+clipB32_laionclap (native image),0,audio->image,plain|none|0.0,plain,,none,0.0,True,4.9399999999999995,15.680000000000001,23.940000000000005
+clipB32_laionclap (native image),1,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,False,3.5799999999999996,12.939999999999998,20.22
+clipB32_laionclap (native image),1,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,True,3.72,12.559999999999999,19.82
+clipB32_laionclap (native image),1,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,False,3.7399999999999998,12.58,19.52
+clipB32_laionclap (native image),1,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,True,3.4800000000000004,12.18,19.34
+clipB32_laionclap (native image),1,image->audio,mean|both|0.4,mean,,both,0.4,False,3.9200000000000004,13.780000000000001,21.959999999999997
+clipB32_laionclap (native image),1,image->audio,mean|both|0.4,mean,,both,0.4,True,4.16,14.34,22.12
+clipB32_laionclap (native image),1,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,False,3.84,13.38,20.68
+clipB32_laionclap (native image),1,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,True,3.8599999999999994,12.8,20.2
+clipB32_laionclap (native image),1,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,False,3.9200000000000004,13.36,20.479999999999997
+clipB32_laionclap (native image),1,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,True,3.8,13.219999999999999,20.560000000000002
+clipB32_laionclap (native image),1,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.08,13.4,21.88
+clipB32_laionclap (native image),1,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,True,3.94,13.64,21.800000000000004
+clipB32_laionclap (native image),1,image->audio,plain|none|0.0,plain,,none,0.0,False,3.72,13.539999999999997,21.559999999999995
+clipB32_laionclap (native image),1,image->audio,plain|none|0.0,plain,,none,0.0,True,4.220000000000001,13.680000000000001,21.919999999999998
+clipB32_laionclap (native image),1,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.6,14.319999999999999,21.560000000000002
+clipB32_laionclap (native image),1,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,True,5.140000000000001,14.86,23.0
+clipB32_laionclap (native image),1,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.640000000000001,14.9,22.2
+clipB32_laionclap (native image),1,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.88,14.959999999999999,22.56
+clipB32_laionclap (native image),1,audio->image,mean|both|0.4,mean,,both,0.4,False,4.619999999999999,15.059999999999999,22.2
+clipB32_laionclap (native image),1,audio->image,mean|both|0.4,mean,,both,0.4,True,4.78,16.139999999999997,23.940000000000005
+clipB32_laionclap (native image),1,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.68,14.62,21.619999999999997
+clipB32_laionclap (native image),1,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.9,15.339999999999998,22.939999999999998
+clipB32_laionclap (native image),1,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.840000000000001,14.84,22.520000000000003
+clipB32_laionclap (native image),1,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.9399999999999995,15.819999999999999,23.84
+clipB32_laionclap (native image),1,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.839999999999999,14.8,21.68
+clipB32_laionclap (native image),1,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,True,4.7,15.559999999999999,24.04
+clipB32_laionclap (native image),1,audio->image,plain|none|0.0,plain,,none,0.0,False,4.72,14.499999999999996,21.76
+clipB32_laionclap (native image),1,audio->image,plain|none|0.0,plain,,none,0.0,True,4.8,16.14,23.919999999999998
+clipB32_laionclap (native image),2,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,False,3.7,12.88,20.44
+clipB32_laionclap (native image),2,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,True,3.5199999999999996,12.66,20.0
+clipB32_laionclap (native image),2,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,False,3.6,12.1,19.4
+clipB32_laionclap (native image),2,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,True,3.2600000000000002,12.04,18.339999999999996
+clipB32_laionclap (native image),2,image->audio,mean|both|0.4,mean,,both,0.4,False,3.7400000000000007,13.84,21.559999999999995
+clipB32_laionclap (native image),2,image->audio,mean|both|0.4,mean,,both,0.4,True,4.08,13.740000000000004,22.2
+clipB32_laionclap (native image),2,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,False,3.56,12.819999999999999,20.279999999999998
+clipB32_laionclap (native image),2,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,True,3.5799999999999996,12.74,19.6
+clipB32_laionclap (native image),2,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,False,3.6,12.820000000000002,20.68
+clipB32_laionclap (native image),2,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,True,3.44,13.0,20.2
+clipB32_laionclap (native image),2,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,False,3.6,13.440000000000001,21.4
+clipB32_laionclap (native image),2,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,True,3.7,13.4,21.54
+clipB32_laionclap (native image),2,image->audio,plain|none|0.0,plain,,none,0.0,False,3.4200000000000004,13.8,21.28
+clipB32_laionclap (native image),2,image->audio,plain|none|0.0,plain,,none,0.0,True,3.8,13.6,21.7
+clipB32_laionclap (native image),2,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.6,14.1,21.119999999999997
+clipB32_laionclap (native image),2,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,True,4.88,14.52,22.179999999999996
+clipB32_laionclap (native image),2,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.8,14.52,21.78
+clipB32_laionclap (native image),2,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.779999999999999,14.739999999999998,22.4
+clipB32_laionclap (native image),2,audio->image,mean|both|0.4,mean,,both,0.4,False,4.8999999999999995,14.24,21.44
+clipB32_laionclap (native image),2,audio->image,mean|both|0.4,mean,,both,0.4,True,5.180000000000001,15.6,23.259999999999998
+clipB32_laionclap (native image),2,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.6,14.16,21.24
+clipB32_laionclap (native image),2,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.74,14.839999999999998,22.7
+clipB32_laionclap (native image),2,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.64,14.639999999999997,21.78
+clipB32_laionclap (native image),2,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.88,15.079999999999998,23.060000000000002
+clipB32_laionclap (native image),2,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.66,14.2,21.240000000000002
+clipB32_laionclap (native image),2,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,True,4.76,15.219999999999999,23.18
+clipB32_laionclap (native image),2,audio->image,plain|none|0.0,plain,,none,0.0,False,4.58,13.98,20.94
+clipB32_laionclap (native image),2,audio->image,plain|none|0.0,plain,,none,0.0,True,4.86,15.0,22.84
+clipL14_laionclap,0,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,False,5.08,16.8,24.839999999999996
+clipL14_laionclap,0,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,True,5.08,16.9,25.16
+clipL14_laionclap,0,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,False,5.08,16.74,24.4
+clipL14_laionclap,0,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,True,5.06,15.939999999999998,24.279999999999998
+clipL14_laionclap,0,image->audio,mean|both|0.4,mean,,both,0.4,False,5.32,16.380000000000003,24.68
+clipL14_laionclap,0,image->audio,mean|both|0.4,mean,,both,0.4,True,5.6,16.96,25.44
+clipL14_laionclap,0,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,False,5.3,17.02,25.0
+clipL14_laionclap,0,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,True,5.5,16.9,24.84
+clipL14_laionclap,0,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,False,5.44,16.98,24.919999999999998
+clipL14_laionclap,0,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,True,5.24,16.68,25.24
+clipL14_laionclap,0,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,False,5.3,16.1,24.28
+clipL14_laionclap,0,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,True,5.460000000000001,16.76,25.820000000000004
+clipL14_laionclap,0,image->audio,plain|none|0.0,plain,,none,0.0,False,5.4,16.28,24.340000000000003
+clipL14_laionclap,0,image->audio,plain|none|0.0,plain,,none,0.0,True,5.52,16.92,25.580000000000002
+clipL14_laionclap,0,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.779999999999999,15.979999999999999,24.619999999999997
+clipL14_laionclap,0,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,True,5.0,16.380000000000003,25.779999999999994
+clipL14_laionclap,0,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.640000000000001,16.32,24.4
+clipL14_laionclap,0,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,True,5.0200000000000005,16.080000000000002,24.12
+clipL14_laionclap,0,audio->image,mean|both|0.4,mean,,both,0.4,False,4.5600000000000005,15.62,23.300000000000004
+clipL14_laionclap,0,audio->image,mean|both|0.4,mean,,both,0.4,True,4.9,16.340000000000003,24.880000000000003
+clipL14_laionclap,0,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.619999999999999,15.620000000000001,23.259999999999998
+clipL14_laionclap,0,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.839999999999999,15.919999999999998,24.16
+clipL14_laionclap,0,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.54,16.020000000000003,24.72
+clipL14_laionclap,0,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.999999999999999,16.499999999999996,24.82
+clipL14_laionclap,0,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.76,15.840000000000003,23.759999999999998
+clipL14_laionclap,0,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,True,5.140000000000001,16.42,25.04
+clipL14_laionclap,0,audio->image,plain|none|0.0,plain,,none,0.0,False,4.58,15.6,23.8
+clipL14_laionclap,0,audio->image,plain|none|0.0,plain,,none,0.0,True,5.18,16.339999999999996,25.22
+clipL14_laionclap,1,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,False,5.26,16.58,24.440000000000005
+clipL14_laionclap,1,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,True,5.12,16.639999999999997,24.7
+clipL14_laionclap,1,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,False,5.26,16.56,24.060000000000002
+clipL14_laionclap,1,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.92,15.660000000000002,23.5
+clipL14_laionclap,1,image->audio,mean|both|0.4,mean,,both,0.4,False,5.5200000000000005,16.42,24.6
+clipL14_laionclap,1,image->audio,mean|both|0.4,mean,,both,0.4,True,5.58,16.639999999999997,24.9
+clipL14_laionclap,1,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,False,5.180000000000001,16.9,24.979999999999997
+clipL14_laionclap,1,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,True,5.2,16.560000000000002,24.62
+clipL14_laionclap,1,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,False,5.4799999999999995,16.98,24.68
+clipL14_laionclap,1,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,True,5.159999999999999,16.619999999999997,24.46
+clipL14_laionclap,1,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,False,5.3,16.06,24.240000000000002
+clipL14_laionclap,1,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,True,5.4399999999999995,16.639999999999997,25.1
+clipL14_laionclap,1,image->audio,plain|none|0.0,plain,,none,0.0,False,5.4399999999999995,16.300000000000004,24.080000000000002
+clipL14_laionclap,1,image->audio,plain|none|0.0,plain,,none,0.0,True,5.58,16.639999999999997,24.759999999999998
+clipL14_laionclap,1,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.659999999999999,15.62,24.339999999999996
+clipL14_laionclap,1,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,True,5.140000000000001,16.560000000000002,25.619999999999997
+clipL14_laionclap,1,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.6000000000000005,16.02,24.68
+clipL14_laionclap,1,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.840000000000001,16.16,24.56
+clipL14_laionclap,1,audio->image,mean|both|0.4,mean,,both,0.4,False,4.46,15.48,23.5
+clipL14_laionclap,1,audio->image,mean|both|0.4,mean,,both,0.4,True,4.9,16.4,25.0
+clipL14_laionclap,1,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.74,15.62,23.72
+clipL14_laionclap,1,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.5600000000000005,16.2,24.2
+clipL14_laionclap,1,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,False,4.640000000000001,16.240000000000002,24.54
+clipL14_laionclap,1,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.92,16.46,24.96
+clipL14_laionclap,1,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.72,15.52,24.04
+clipL14_laionclap,1,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,True,5.12,16.380000000000003,25.560000000000002
+clipL14_laionclap,1,audio->image,plain|none|0.0,plain,,none,0.0,False,4.659999999999999,15.7,24.18
+clipL14_laionclap,1,audio->image,plain|none|0.0,plain,,none,0.0,True,5.08,16.440000000000005,25.520000000000003
+clipL14_laionclap,2,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.92,16.099999999999998,24.080000000000005
+clipL14_laionclap,2,image->audio,proj-k30|both|0.4,proj,30.0,both,0.4,True,4.8,16.02,23.98
+clipL14_laionclap,2,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,False,4.88,15.940000000000001,23.82
+clipL14_laionclap,2,image->audio,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.76,15.34,23.3
+clipL14_laionclap,2,image->audio,mean|both|0.4,mean,,both,0.4,False,5.0600000000000005,15.940000000000001,24.060000000000002
+clipL14_laionclap,2,image->audio,mean|both|0.4,mean,,both,0.4,True,5.500000000000001,16.479999999999997,24.72
+clipL14_laionclap,2,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.9,16.259999999999998,24.62
+clipL14_laionclap,2,image->audio,proj-k10|query|0.6,proj,10.0,query,0.6,True,5.0,16.299999999999997,24.52
+clipL14_laionclap,2,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,False,5.119999999999999,16.38,24.52
+clipL14_laionclap,2,image->audio,proj-k30|query|0.4,proj,30.0,query,0.4,True,4.8,16.4,24.46
+clipL14_laionclap,2,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,False,5.0,15.580000000000002,23.740000000000002
+clipL14_laionclap,2,image->audio,proj-k0|query|1.0,proj,0.0,query,1.0,True,5.380000000000001,16.54,24.74
+clipL14_laionclap,2,image->audio,plain|none|0.0,plain,,none,0.0,False,4.9,15.579999999999998,23.919999999999998
+clipL14_laionclap,2,image->audio,plain|none|0.0,plain,,none,0.0,True,5.1,16.24,24.639999999999997
+clipL14_laionclap,2,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,False,4.82,15.8,24.06
+clipL14_laionclap,2,audio->image,proj-k30|both|0.4,proj,30.0,both,0.4,True,5.119999999999999,16.46,25.119999999999997
+clipL14_laionclap,2,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,False,5.0600000000000005,15.8,24.52
+clipL14_laionclap,2,audio->image,proj-k30|query|0.6,proj,30.0,query,0.6,True,4.92,15.919999999999998,23.88
+clipL14_laionclap,2,audio->image,mean|both|0.4,mean,,both,0.4,False,4.760000000000001,15.440000000000001,22.86
+clipL14_laionclap,2,audio->image,mean|both|0.4,mean,,both,0.4,True,4.999999999999999,16.160000000000004,24.42
+clipL14_laionclap,2,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,False,4.339999999999999,15.219999999999999,23.2
+clipL14_laionclap,2,audio->image,proj-k10|query|0.6,proj,10.0,query,0.6,True,4.7,15.680000000000001,23.5
+clipL14_laionclap,2,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,False,5.0,16.18,24.380000000000003
+clipL14_laionclap,2,audio->image,proj-k30|query|0.4,proj,30.0,query,0.4,True,5.220000000000001,16.439999999999998,24.52
+clipL14_laionclap,2,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,False,4.84,15.660000000000002,23.060000000000002
+clipL14_laionclap,2,audio->image,proj-k0|query|1.0,proj,0.0,query,1.0,True,5.0600000000000005,16.32,24.619999999999997
+clipL14_laionclap,2,audio->image,plain|none|0.0,plain,,none,0.0,False,4.9399999999999995,15.64,23.200000000000003
+clipL14_laionclap,2,audio->image,plain|none|0.0,plain,,none,0.0,True,5.0200000000000005,16.44,24.32

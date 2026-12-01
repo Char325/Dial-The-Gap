@@ -1,0 +1,37 @@
+csls,config,direction,selection,setting,plain R@10,gain mean,gain std,helps
+False,clipB32_laionclap,image->audio,global new,proj-k30|query|0.4,21.786666666666665,0.14000000000000057,0.02000000000000135,True
+False,clipB32_laionclap,image->audio,global mean,mean|both|0.4,21.786666666666665,0.060000000000002274,0.0871779788708116,False
+False,clipB32_laionclap,image->audio,per-curve new,proj-k30|both|0.4,21.786666666666665,0.26000000000000156,0.1509966887054174,False
+False,clipB32_laionclap,audio->image,global new,proj-k30|query|0.4,21.80666666666666,0.706666666666667,0.2138535324312721,True
+False,clipB32_laionclap,audio->image,global mean,mean|both|0.4,21.80666666666666,-0.11999999999999862,0.21633307652784214,False
+False,clipB32_laionclap,audio->image,per-curve new,proj-k30|query|0.6,21.80666666666666,0.37333333333333485,0.1814754345175501,True
+False,clipB32_laionclap (native image),image->audio,global new,proj-k30|query|0.4,21.353333333333335,-0.8466666666666663,0.24027761721253307,False
+False,clipB32_laionclap (native image),image->audio,global mean,mean|both|0.4,21.353333333333335,0.2933333333333306,0.10066445913694683,True
+False,clipB32_laionclap (native image),image->audio,per-curve new,proj-k0|query|1.0,21.353333333333335,0.293333333333333,0.16165807537309587,False
+False,clipB32_laionclap (native image),audio->image,global new,proj-k30|query|0.4,21.560000000000002,0.8066666666666684,0.041633319989322334,True
+False,clipB32_laionclap (native image),audio->image,global mean,mean|both|0.4,21.560000000000002,0.45999999999999847,0.03464101615137886,True
+False,clipB32_laionclap (native image),audio->image,per-curve new,proj-k30|query|0.4,21.560000000000002,0.8066666666666684,0.041633319989322334,True
+False,clipL14_laionclap,image->audio,global new,proj-k30|query|0.4,24.113333333333333,0.5933333333333314,0.011547005383795347,True
+False,clipL14_laionclap,image->audio,global mean,mean|both|0.4,24.113333333333333,0.3333333333333333,0.190087699058441,False
+False,clipL14_laionclap,image->audio,per-curve new,proj-k30|query|0.4,24.113333333333333,0.5933333333333314,0.011547005383795347,True
+False,clipL14_laionclap,audio->image,global new,proj-k30|query|0.4,23.72666666666667,0.8199999999999991,0.41904653679513926,False
+False,clipL14_laionclap,audio->image,global mean,mean|both|0.4,23.72666666666667,-0.5066666666666665,0.17009801096230592,False
+False,clipL14_laionclap,audio->image,per-curve new,proj-k10|query|0.6,23.72666666666667,-0.3333333333333357,0.2914332399252577,False
+True,clipB32_laionclap,image->audio,global new,proj-k30|query|0.4,22.826666666666664,-0.14666666666666237,0.14189197769195258,False
+True,clipB32_laionclap,image->audio,global mean,mean|both|0.4,22.826666666666664,0.1600000000000037,0.12489995996796786,False
+True,clipB32_laionclap,image->audio,per-curve new,proj-k30|both|0.4,22.826666666666664,-0.43999999999999656,0.0721110255092822,False
+True,clipB32_laionclap,audio->image,global new,proj-k30|query|0.4,22.473333333333333,0.07333333333333414,0.2730079363925743,False
+True,clipB32_laionclap,audio->image,global mean,mean|both|0.4,22.473333333333333,-0.24666666666666734,0.19425069712444598,False
+True,clipB32_laionclap,audio->image,per-curve new,proj-k30|query|0.6,22.473333333333333,-0.6800000000000009,0.22538855339169014,False
+True,clipB32_laionclap (native image),image->audio,global new,proj-k30|query|0.4,21.900000000000002,-1.5066666666666666,0.1501110699893066,False
+True,clipB32_laionclap (native image),image->audio,global mean,mean|both|0.4,21.900000000000002,0.30666666666666725,0.16772994167212105,False
+True,clipB32_laionclap (native image),image->audio,per-curve new,proj-k0|query|1.0,21.900000000000002,-0.18666666666666507,0.08326663997864837,False
+True,clipB32_laionclap (native image),audio->image,global new,proj-k30|query|0.4,23.566666666666666,-0.020000000000000757,0.21633307652784312,False
+True,clipB32_laionclap (native image),audio->image,global mean,mean|both|0.4,23.566666666666666,0.293333333333333,0.23692474191888532,False
+True,clipB32_laionclap (native image),audio->image,per-curve new,proj-k30|query|0.4,23.566666666666666,-0.020000000000000757,0.21633307652784312,False
+True,clipL14_laionclap,image->audio,global new,proj-k30|query|0.4,24.993333333333336,-0.27333333333333226,0.08326663997864837,False
+True,clipL14_laionclap,image->audio,global mean,mean|both|0.4,24.993333333333336,0.026666666666667282,0.14742229591664074,False
+True,clipL14_laionclap,image->audio,per-curve new,proj-k30|query|0.4,24.993333333333336,-0.27333333333333226,0.08326663997864837,False
+True,clipL14_laionclap,audio->image,global new,proj-k30|query|0.4,25.02,-0.25333333333333385,0.4006661120351127,False
+True,clipL14_laionclap,audio->image,global mean,mean|both|0.4,25.02,-0.2533333333333327,0.3189566323708199,False
+True,clipL14_laionclap,audio->image,per-curve new,proj-k10|query|0.6,25.02,-1.0666666666666675,0.2500666577801492,False

@@ -1,0 +1,59 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9829318
+##  Job Name : dtg-e2b
+##  Nodelist : node1837
+##      CPUs : 8
+##  Mem/Node : 32768 MB
+## Directory : /oscar/scratch/akanna15/dialthegap/Dial-The-Gap
+##   Job Started : Mon Nov 30 21:47:27 EST 2026
+###############################################################################
+test: 7726 clips | evaluating plain + 6 dev-selected settings, with and without CSLS
+  clipB32_laionclap: done in 97s
+  clipB32_laionclap (native image): done in 148s
+  clipL14_laionclap: done in 206s
+
+=== test, without CSLS: gain in R@10 over plain (points, mean ± std over seeds) ===
+                          config    direction     selection            setting plain R@10  gain mean gain std  helps
+               clipB32_laionclap image->audio    global new proj-k30|query|0.4      21.79      +0.14     0.02   True
+               clipB32_laionclap image->audio   global mean      mean|both|0.4      21.79      +0.06     0.09  False
+               clipB32_laionclap image->audio per-curve new  proj-k30|both|0.4      21.79      +0.26     0.15  False
+               clipB32_laionclap audio->image    global new proj-k30|query|0.4      21.81      +0.71     0.21   True
+               clipB32_laionclap audio->image   global mean      mean|both|0.4      21.81      -0.12     0.22  False
+               clipB32_laionclap audio->image per-curve new proj-k30|query|0.6      21.81      +0.37     0.18   True
+clipB32_laionclap (native image) image->audio    global new proj-k30|query|0.4      21.35      -0.85     0.24  False
+clipB32_laionclap (native image) image->audio   global mean      mean|both|0.4      21.35      +0.29     0.10   True
+clipB32_laionclap (native image) image->audio per-curve new  proj-k0|query|1.0      21.35      +0.29     0.16  False
+clipB32_laionclap (native image) audio->image    global new proj-k30|query|0.4      21.56      +0.81     0.04   True
+clipB32_laionclap (native image) audio->image   global mean      mean|both|0.4      21.56      +0.46     0.03   True
+clipB32_laionclap (native image) audio->image per-curve new proj-k30|query|0.4      21.56      +0.81     0.04   True
+               clipL14_laionclap image->audio    global new proj-k30|query|0.4      24.11      +0.59     0.01   True
+               clipL14_laionclap image->audio   global mean      mean|both|0.4      24.11      +0.33     0.19  False
+               clipL14_laionclap image->audio per-curve new proj-k30|query|0.4      24.11      +0.59     0.01   True
+               clipL14_laionclap audio->image    global new proj-k30|query|0.4      23.73      +0.82     0.42  False
+               clipL14_laionclap audio->image   global mean      mean|both|0.4      23.73      -0.51     0.17  False
+               clipL14_laionclap audio->image per-curve new proj-k10|query|0.6      23.73      -0.33     0.29  False
+
+=== test, with CSLS: gain in R@10 over plain + CSLS (points, mean ± std over seeds) ===
+                          config    direction     selection            setting plain R@10  gain mean gain std  helps
+               clipB32_laionclap image->audio    global new proj-k30|query|0.4      22.83      -0.15     0.14  False
+               clipB32_laionclap image->audio   global mean      mean|both|0.4      22.83      +0.16     0.12  False
+               clipB32_laionclap image->audio per-curve new  proj-k30|both|0.4      22.83      -0.44     0.07  False
+               clipB32_laionclap audio->image    global new proj-k30|query|0.4      22.47      +0.07     0.27  False
+               clipB32_laionclap audio->image   global mean      mean|both|0.4      22.47      -0.25     0.19  False
+               clipB32_laionclap audio->image per-curve new proj-k30|query|0.6      22.47      -0.68     0.23  False
+clipB32_laionclap (native image) image->audio    global new proj-k30|query|0.4      21.90      -1.51     0.15  False
+clipB32_laionclap (native image) image->audio   global mean      mean|both|0.4      21.90      +0.31     0.17  False
+clipB32_laionclap (native image) image->audio per-curve new  proj-k0|query|1.0      21.90      -0.19     0.08  False
+clipB32_laionclap (native image) audio->image    global new proj-k30|query|0.4      23.57      -0.02     0.22  False
+clipB32_laionclap (native image) audio->image   global mean      mean|both|0.4      23.57      +0.29     0.24  False
+clipB32_laionclap (native image) audio->image per-curve new proj-k30|query|0.4      23.57      -0.02     0.22  False
+               clipL14_laionclap image->audio    global new proj-k30|query|0.4      24.99      -0.27     0.08  False
+               clipL14_laionclap image->audio   global mean      mean|both|0.4      24.99      +0.03     0.15  False
+               clipL14_laionclap image->audio per-curve new proj-k30|query|0.4      24.99      -0.27     0.08  False
+               clipL14_laionclap audio->image    global new proj-k30|query|0.4      25.02      -0.25     0.40  False
+               clipL14_laionclap audio->image   global mean      mean|both|0.4      25.02      -0.25     0.32  False
+               clipL14_laionclap audio->image per-curve new proj-k10|query|0.6      25.02      -1.07     0.25  False
+
+Pre-registered primary (global new dial 'proj-k30|query|0.4', no CSLS): helps on 4/6 curves (need ≥ 4), mean gain +0.37 (need ≥ +0.5)  ->  NOT MET
+Secondary: beats the dev-selected mean dial ('mean|both|0.4', mean gain +0.09): True
+Saved to /users/akanna15/scratch/dtg/runs/results/e2b/test
