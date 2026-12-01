@@ -1,0 +1,19 @@
+config,direction,seed,alpha,"target R@10 (P2, λ=0)","achieved R@10 (P1m, λ=0)"
+clipB32_laionclap,image->audio,0,2.552734375,23.82,23.82
+clipB32_laionclap,audio->image,0,1.64453125,22.92,22.92
+clipB32_laionclap,image->audio,1,2.5712890625,23.82,23.820000000000004
+clipB32_laionclap,audio->image,1,1.6533203125,22.58,22.58
+clipB32_laionclap,image->audio,2,2.64453125,23.299999999999997,23.3
+clipB32_laionclap,audio->image,2,1.610595703125,22.220000000000002,22.220000000000002
+clipB32_laionclap (native image),image->audio,0,1.9296875,20.46,20.46
+clipB32_laionclap (native image),audio->image,0,2.765625,22.4,22.4
+clipB32_laionclap (native image),image->audio,1,1.9296875,20.68,20.68
+clipB32_laionclap (native image),audio->image,1,2.7255859375,22.720000000000002,22.720000000000002
+clipB32_laionclap (native image),image->audio,2,1.951171875,20.360000000000003,20.359999999999996
+clipB32_laionclap (native image),audio->image,2,2.6572265625,22.14,22.139999999999997
+clipL14_laionclap,image->audio,0,2.6044921875,24.620000000000005,24.62
+clipL14_laionclap,audio->image,0,1.6304779052734375,23.16,23.160000000000004
+clipL14_laionclap,image->audio,1,2.6005859375,24.86,24.860000000000003
+clipL14_laionclap,audio->image,1,1.625,23.14,23.14
+clipL14_laionclap,image->audio,2,2.669921875,23.9,23.9
+clipL14_laionclap,audio->image,2,1.602783203125,22.440000000000005,22.439999999999998

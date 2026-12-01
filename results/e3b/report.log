@@ -1,0 +1,40 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9817664
+##  Job Name : dtg-e3b
+##  Nodelist : node1849
+##      CPUs : 8
+##  Mem/Node : 32768 MB
+## Directory : /oscar/scratch/akanna15/dialthegap/Dial-The-Gap
+##   Job Started : Mon Nov 30 18:39:20 EST 2026
+###############################################################################
+  clipB32_laionclap: done in 81s
+  clipB32_laionclap (native image): done in 67s
+  clipL14_laionclap: done in 76s
+
+Calibration (training data only): α per config and direction, mean over seeds
+                                               alpha  target R@10 (P2, λ=0)  achieved R@10 (P1m, λ=0)
+config                           direction                                                           
+clipB32_laionclap                image->audio   2.59                  23.65                     23.65
+                                 audio->image   1.64                  22.57                     22.57
+clipB32_laionclap (native image) image->audio   1.94                  20.50                     20.50
+                                 audio->image   2.72                  22.42                     22.42
+clipL14_laionclap                image->audio   2.62                  24.46                     24.46
+                                 audio->image   1.62                  22.91                     22.91
+
+E3b scores against E2 'test' (no CSLS). Primary: ΔR@10.
+metric rule  points  significant points  sign accuracy  majority-sign accuracy (B0)  spearman best-lambda hits mode-ordering matches
+ ΔR@10  P1m     270                 101          0.653                        0.703     0.305             6/18                   3/6
+ ΔR@10   P1     270                 101          0.663                        0.703     0.335             7/18                   2/6
+ ΔR@10   P2     270                 101          0.861                        0.703     0.723             8/18                   3/6
+ ΔR@10   B0     270                 101          0.000                        0.703       NaN             0/18 0/0 (6 tied, skipped)
+ ΔR@10   B1     270                 101          0.624                        0.703     0.428             5/18 0/0 (6 tied, skipped)
+  ΔR@1  P1m     270                 127          0.732                        0.780     0.398             9/18                   2/6
+  ΔR@1   P1     270                 127          0.654                        0.780     0.339            10/18                   1/6
+  ΔR@1   P2     270                 127          0.543                        0.780     0.236             9/18                   1/6
+  ΔR@1   B0     270                 127          0.000                        0.780       NaN             0/18 0/0 (6 tied, skipped)
+  ΔR@1   B1     270                 127          0.654                        0.780     0.503             6/18 0/0 (6 tied, skipped)
+
+Pre-registered (E3b): sign beats B0 and B1: False | Spearman >= 0.5 and beats B1: False | Spearman beats E3's P1 (0.335): False  ->  H NOT SUPPORTED
+Reminder: E3b is scored on the same, already-seen E2 test curves; it is weaker evidence than E3.
+
+Saved to /users/akanna15/scratch/dtg/runs/results/e3b
