@@ -85,3 +85,25 @@ def csls_penalty(candidates, query_bank, k=10, chunk=2048):
         top = np.partition(sims, -k, axis=1)[:, -k:]
         pen[s:s + chunk] = top.mean(1) / 2
     return pen
+
+
+def hubness_direction(Q, C, pools, k=10, ks=(1, 5, 10), penalty=None):
+    """Recall and hubness in one pass (E4). N_k(c) = number of queries of the pool whose top k contains
+    candidate c (mean k). Returns R@ks (%), 'skew' (skewness of N_k), 'top1 share' (share of all top-k
+    slots held by the 1% most frequent candidates, %), 'antihubs' (% of candidates in no top-k list)."""
+    from scipy.stats import skew
+    acc = {f"R@{kk}": [] for kk in ks} | {"skew": [], "top1 share": [], "antihubs": []}
+    for p in pools:
+        s = Q[p] @ C[p].T
+        if penalty is not None:
+            s = s - penalty[p][None, :]
+        true = np.diag(s).copy()
+        ranks = (s > true[:, None]).sum(1)
+        for kk in ks:
+            acc[f"R@{kk}"].append((ranks < kk).mean() * 100)
+        top = np.argpartition(-s, k - 1, axis=1)[:, :k]
+        n = np.bincount(top.ravel(), minlength=len(p))
+        acc["skew"].append(float(skew(n)))
+        acc["top1 share"].append(np.sort(n)[::-1][:max(1, len(p) // 100)].sum() / n.sum() * 100)
+        acc["antihubs"].append((n == 0).mean() * 100)
+    return {m: float(np.mean(v)) for m, v in acc.items()}
