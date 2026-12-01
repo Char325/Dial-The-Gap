@@ -85,6 +85,16 @@ class Store:
             return st
         return self.get(("train", enc, seed), compute)
 
+    def dials(self, enc, seed):
+        """E2b dial parameters (dtg.dials.fit) for one encoder and seed, from training data only."""
+        from . import dials
+        def compute():
+            it = self.train_items(enc, seed)
+            cap = self.get(("caption moments", it["dataset"]),
+                           lambda: dials.moments(self.anchor_text(it["dataset"])[1], it["rows"]))
+            return dials.fit(it["x"], cap, self.train(enc, seed)["delta"])
+        return self.get(("dials", enc, seed), compute)
+
     def test(self, enc, seed, ids):
         """Projected VGGSound test vectors, in the order of `ids`."""
         def compute():
