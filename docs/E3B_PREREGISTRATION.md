@@ -46,3 +46,8 @@ P1 and P2 from E3 are recomputed by the same script and printed beside P1m for r
 ## What will not change after this commit
 
 The calibration target (P2's λ = 0 R@10), the α search range and method, the success criteria above, and R@10 as the primary metric. Any later change is reported as a deviation.
+
+RESULTS
+H not supported: calibration exact, P1m Spearman 0.305 against P1's 0.335.
+P2 remains the only rule that works.git add docs/E3B_PREREGISTRATION.md
+The residual assumption is now the leading suspect, which hands off to E4.
