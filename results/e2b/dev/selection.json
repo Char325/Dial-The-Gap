@@ -1,0 +1,36 @@
+{
+  "global_new": {
+    "setting": "proj-k30|query|0.4",
+    "dev mean gain": 0.581
+  },
+  "global_mean": {
+    "setting": "mean|both|0.4",
+    "dev mean gain": 0.2
+  },
+  "per_curve_new": {
+    "clipB32_laionclap|image->audio": {
+      "setting": "proj-k30|both|0.4",
+      "dev gain": 1.127
+    },
+    "clipB32_laionclap|audio->image": {
+      "setting": "proj-k30|query|0.6",
+      "dev gain": 0.7
+    },
+    "clipB32_laionclap (native image)|image->audio": {
+      "setting": "proj-k0|query|1.0",
+      "dev gain": 0.953
+    },
+    "clipB32_laionclap (native image)|audio->image": {
+      "setting": "proj-k30|query|0.4",
+      "dev gain": 1.093
+    },
+    "clipL14_laionclap|image->audio": {
+      "setting": "proj-k30|query|0.4",
+      "dev gain": 0.733
+    },
+    "clipL14_laionclap|audio->image": {
+      "setting": "proj-k10|query|0.6",
+      "dev gain": 0.253
+    }
+  }
+}
