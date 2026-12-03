@@ -149,3 +149,40 @@ def train_bridge_head(train, val, hp, seed, log=print):
 
     head.load_state_dict(best_state)
     return head.cpu().eval(), history
+
+
+def train_pair_heads(x_img, x_aud, hp, seed, steps, lr, init=None, batch=256):
+    """E5: train an image head and an audio head on DIRECT image-audio pairs (row i of x_img goes with
+    row i of x_aud), with the same symmetric InfoNCE loss and temperature as the bridge heads.
+    init: (image head, audio head) to fine-tune (bridge + n); None trains new heads from scratch,
+    with the same architecture and output size as the bridge heads. Fixed number of steps, cosine
+    learning rate, batches drawn without replacement (re-shuffled each pass). No validation data is used.
+    Returns (image head, audio head) on cpu."""
+    import copy
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    dev = device()
+    XI = l2n(torch.as_tensor(np.asarray(x_img, np.float32), device=dev))
+    XA = l2n(torch.as_tensor(np.asarray(x_aud, np.float32), device=dev))
+    if init is None:
+        hi = Head(XI.shape[1], hp["out_dim"], hp["hidden"])
+        ha = Head(XA.shape[1], hp["out_dim"], hp["hidden"])
+    else:
+        hi, ha = copy.deepcopy(init[0]), copy.deepcopy(init[1])
+    hi, ha = hi.to(dev).train(), ha.to(dev).train()
+    params = list(hi.parameters()) + list(ha.parameters())
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=hp["weight_decay"])
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: 0.5 * (1 + math.cos(math.pi * s / max(steps, 1))))
+    n, bs = len(XI), min(batch, len(XI))
+    order, pos = rng.permutation(n), 0
+    for _ in range(steps):
+        if pos + bs > n:
+            order, pos = rng.permutation(n), 0
+        ii = torch.as_tensor(order[pos:pos + bs], device=dev)
+        pos += bs
+        loss = info_nce(hi(XI[ii]), ha(XA[ii]), hp["temperature"])
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        opt.step()
+        sched.step()
+    return hi.cpu().eval(), ha.cpu().eval()

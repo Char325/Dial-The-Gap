@@ -18,6 +18,15 @@ BANK_SIZE = 20000      # training queries used to measure candidate popularity f
 CSLS_K = 10
 
 
+def fresh_datasets(cfg):
+    """Names of the encoded VGGSound train shards (E5), e.g. ['vggsound_train_shard00', ...]."""
+    import glob
+    import os
+    root = os.path.join(cfg["features_dir"], cfg["anchor"])
+    names = {os.path.basename(f).split(".")[0] for f in glob.glob(os.path.join(root, "vggsound_train_shard*.*.npz"))}
+    return sorted(names)
+
+
 def modality_of(enc):
     return "image" if MODELS[enc][0] == "clip" else "audio"
 
@@ -95,11 +104,22 @@ class Store:
             return dials.fit(it["x"], cap, self.train(enc, seed)["delta"])
         return self.get(("dials", enc, seed), compute)
 
-    def test(self, enc, seed, ids):
-        """Projected VGGSound test vectors, in the order of `ids`."""
+    def raw(self, enc, source):
+        """Raw features of an evaluation source: 'vggsound_test', or 'fresh' (all VGGSound train shards, E5)."""
         def compute():
             m = modality_of(enc)
-            all_ids, feats = load_features(self.cfg, enc, "vggsound_test", m)
+            if source != "fresh":
+                return load_features(self.cfg, enc, source, m)
+            parts = [load_features(self.cfg, enc, d, m) for d in fresh_datasets(self.cfg)]
+            if not parts:
+                raise SystemExit("No VGGSound train shards encoded yet (features/*/vggsound_train_shardXX.*.npz).")
+            return np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts])
+        return self.get(("raw", enc, source), compute)
+
+    def test(self, enc, seed, ids, source="vggsound_test"):
+        """Projected evaluation vectors, in the order of `ids` (seed None = native space)."""
+        def compute():
+            all_ids, feats = self.raw(enc, source)
             index = {k: i for i, k in enumerate(all_ids)}
             return self.to_space(enc, seed, feats[[index[k] for k in ids]])
-        return self.get(("test", enc, seed, len(ids), ids[0], ids[-1]), compute)
+        return self.get(("test", source, enc, seed, len(ids), ids[0], ids[-1]), compute)
