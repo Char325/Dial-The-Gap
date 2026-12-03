@@ -1,0 +1,47 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9981096
+##  Job Name : dtg-e5
+##  Nodelist : node1843
+##      CPUs : 
+##  Mem/Node : 49152 MB
+## Directory : /oscar/scratch/akanna15/dialthegap/Dial-The-Gap
+##   Job Started : Wed Dec  2 10:49:50 PM EST 2026
+###############################################################################
+E5 split from 2 shard(s): 17006 clips, 213 above the leakage threshold; holdout 3000 clean clips, pool 14006 clips -> /users/akanna15/scratch/dtg/manifests
+pool 14006 pairs | n = [10, 100, 1000, 10000, 14006] | eval: vggsound_test 7726 clips, fresh 3000 clips
+  clipB32_laionclap seed 0: 134s
+  clipB32_laionclap seed 1: 257s
+  clipB32_laionclap seed 2: 372s
+  clipL14_laionclap seed 0: 124s
+  clipL14_laionclap seed 1: 249s
+  clipL14_laionclap seed 2: 374s
+
+R@10 (mean over seeds). Bridge uses 0 image-audio pairs.
+  clipB32_laionclap    vggsound_test  image->audio  bridge 21.79 | direct  3.80 11.49 13.36 40.50 44.28 | bridge+n 22.29 23.73 29.25 46.89 48.17 | N* 2,044
+  clipB32_laionclap    vggsound_test  audio->image  bridge 21.81 | direct  4.17 11.75 13.59 40.53 44.65 | bridge+n 21.49 23.69 28.75 46.35 47.78 | N* 2,018
+  clipB32_laionclap    fresh          image->audio  bridge 26.68 | direct  3.70 14.92 17.99 51.71 56.81 | bridge+n 27.14 29.64 37.27 58.06 59.37 | N* 1,810
+  clipB32_laionclap    fresh          audio->image  bridge 24.48 | direct  4.22 15.50 18.44 51.29 56.33 | bridge+n 24.91 29.04 37.64 57.84 59.56 | N* 1,527
+  clipL14_laionclap    vggsound_test  image->audio  bridge 24.11 | direct  3.34 12.44 15.72 46.29 50.45 | bridge+n 24.69 27.63 35.19 54.82 56.32 | N* 1,882
+  clipL14_laionclap    vggsound_test  audio->image  bridge 23.73 | direct  4.01 12.16 16.11 46.01 49.85 | bridge+n 23.81 26.75 35.16 54.05 55.76 | N* 1,798
+  clipL14_laionclap    fresh          image->audio  bridge 27.73 | direct  3.85 16.63 20.61 57.52 61.78 | bridge+n 28.64 32.80 43.28 65.29 67.11 | N* 1,559
+  clipL14_laionclap    fresh          audio->image  bridge 27.21 | direct  4.41 17.21 20.81 57.23 61.73 | bridge+n 27.45 32.48 42.49 64.10 65.67 | N* 1,499
+  (columns: n = [10, 100, 1000, 10000, 14006])
+Saved to /users/akanna15/scratch/dtg/runs/results/e5a
+fresh holdout: 3000 clips
+  clipB32_laionclap: 76s
+  clipB32_laionclap (native image): 53s
+  clipL14_laionclap: 66s
+
+================ E5b: claims re-tested on the fresh holdout (pre-registered) ================
+Plain R@10 per curve: clipB32_laionclap image->audio 26.68; clipB32_laionclap audio->image 24.48; clipB32_laionclap (native image) image->audio 25.73; clipB32_laionclap (native image) audio->image 24.57; clipL14_laionclap image->audio 27.73; clipL14_laionclap audio->image 27.21
+
+C1 |ΔR@10| candidate < query at λ = 1: 5/6 (need ≥ 5)
+C2 mean dial: mean ΔR@10 at query λ = 1 is -1.08 (need ≤ 0); largest gain at λ = 1, any mode +0.11 (need ≤ +0.5)
+C3 E2b dial: mean ΔR@10 +0.65 (need > 0), positive on 5/6 (need ≥ 4)
+C4 CSLS gain: +1.11 +1.43 +0.38 +3.13 +1.15 +2.70 (need > 0 on all 6)
+C5 E2b dial on top of CSLS: mean -0.04 (need ≤ +0.1)
+C6 Spearman(Δskew, ΔR@10) -0.504 (need ≤ -0.5); Spearman(Δgap, ΔR@10) +0.800 (hubness stronger)
+C7 E3 forecasts vs fresh curves (ΔR@10): Spearman P2 +0.768, P1 +0.677, B1 +0.787; sign accuracy P2 0.91, P1 0.85 (need P2 ρ ≥ 0.5 and > P1)
+
+Summary: C1 CONFIRMED  C2 CONFIRMED  C3 CONFIRMED  C4 CONFIRMED  C5 CONFIRMED  C6 NOT CONFIRMED  C7 CONFIRMED
+Saved to /users/akanna15/scratch/dtg/runs/results/e5b

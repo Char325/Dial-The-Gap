@@ -1,0 +1,13 @@
+
+================ E5b: claims re-tested on the fresh holdout (pre-registered) ================
+Plain R@10 per curve: clipB32_laionclap image->audio 26.68; clipB32_laionclap audio->image 24.48; clipB32_laionclap (native image) image->audio 25.73; clipB32_laionclap (native image) audio->image 24.57; clipL14_laionclap image->audio 27.73; clipL14_laionclap audio->image 27.21
+
+C1 |ΔR@10| candidate < query at λ = 1: 5/6 (need ≥ 5)
+C2 mean dial: mean ΔR@10 at query λ = 1 is -1.08 (need ≤ 0); largest gain at λ = 1, any mode +0.11 (need ≤ +0.5)
+C3 E2b dial: mean ΔR@10 +0.65 (need > 0), positive on 5/6 (need ≥ 4)
+C4 CSLS gain: +1.11 +1.43 +0.38 +3.13 +1.15 +2.70 (need > 0 on all 6)
+C5 E2b dial on top of CSLS: mean -0.04 (need ≤ +0.1)
+C6 Spearman(Δskew, ΔR@10) -0.504 (need ≤ -0.5); Spearman(Δgap, ΔR@10) +0.800 (hubness stronger)
+C7 E3 forecasts vs fresh curves (ΔR@10): Spearman P2 +0.768, P1 +0.677, B1 +0.787; sign accuracy P2 0.91, P1 0.85 (need P2 ρ ≥ 0.5 and > P1)
+
+Summary: C1 CONFIRMED  C2 CONFIRMED  C3 CONFIRMED  C4 CONFIRMED  C5 CONFIRMED  C6 NOT CONFIRMED  C7 CONFIRMED
