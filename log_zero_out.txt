@@ -1,0 +1,5 @@
+2976 test clips
+chance exact R@1 = 0.00034
+
+image -> audio:  R@1=0.0060  R@5=0.0279  R@10=0.0467
+audio -> image:  R@1=0.0108  R@5=0.0444  R@10=0.0756

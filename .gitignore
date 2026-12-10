@@ -1,0 +1,6 @@
+data/
+data/
+*.npy
+*.pt
+*.mp4
+*.zip
