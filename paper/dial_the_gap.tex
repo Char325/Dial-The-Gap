@@ -1,0 +1,483 @@
+%%%%%%%% ICML 2025 EXAMPLE LATEX SUBMISSION FILE %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs} % for professional tables
+
+% hyperref makes hyperlinks in the resulting PDF.
+% If your build breaks (sometimes temporarily if a hyperlink spans a page)
+% please comment out the following usepackage line and replace
+% \usepackage{icml2025} with \usepackage[nohyperref]{icml2025} above.
+\usepackage{hyperref}
+
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use the following line for the initial blind version submitted for review:
+% \usepackage{icml2025}
+
+% If accepted, instead use the following line for the camera-ready submission:
+\usepackage[accepted]{icml2025}
+
+% For theorems and such
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+% if you use cleveref..
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Todonotes is useful during development; simply uncomment the next line
+%    and comment out the line below the next line to turn off comments
+%\usepackage[disable,textsize=tiny]{todonotes}
+\usepackage[textsize=tiny]{todonotes}
+
+
+% The \icmltitle you define below is probably too long as a header.
+% Therefore, a short form for the running title is supplied here:
+\icmltitlerunning{Dial the Gap}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Dial the Gap}
+
+% It is OKAY to include author information, even for blind
+% submissions: the style file will automatically remove it for you
+% unless you've provided the [accepted] option to the icml2025
+% package.
+
+% List of affiliations: The first argument should be a (short)
+% identifier you will use later to specify author affiliations
+% Academic affiliations should list Department, University, City, Region, Country
+% Industry affiliations should list Company, City, Region, Country
+
+% You can specify symbols, otherwise they are numbered in order.
+% Ideally, you should not use this facility. Affiliations will be numbered
+% in order of appearance and this is the preferred way.
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+\icmlauthor{Aditi Kannan}{yyy}
+\icmlauthor{Charumathi Narayanan}{yyy}
+%\icmlauthor{}{sch}
+%\icmlauthor{}{sch}
+\end{icmlauthorlist}
+
+\icmlaffiliation{yyy}{Department of Computer Science, Brown University}
+
+
+% You may provide any keywords that you
+% find helpful for describing your paper; these are used to populate
+% the "keywords" metadata in the PDF but will not be shown in the document
+\icmlkeywords{Machine Learning, ICML, multimodal learning, modality gap, contrastive learning, bridged alignment}
+
+\vskip 0.3in
+]
+
+% this must go after the closing bracket ] following \twocolumn[ ...
+
+% This command actually creates the footnote in the first column
+% listing the affiliations and the copyright notice.
+% The command takes one argument, which is text to display at the start of the footnote.
+% The \icmlEqualContribution command is standard text for equal contribution.
+% Remove it (just {}) if you do not need this facility.
+
+%\printAffiliationsAndNotice{}  % leave blank if no need to mention equal contribution
+%\printAffiliationsAndNotice{\icmlEqualContribution} % otherwise use the standard text.
+
+\begin{abstract}
+% Previous abstract (kept for reference):
+% Bridged alignment links modalities that were never paired directly by aligning each to a shared text anchor, but when this breaks down is poorly understood. We study one known source of error, the modality gap, as a controlled variable: each modality is shifted toward its text anchor by an estimated gap vector scaled by a strength λ, and retrieval is measured on image–audio pairs never seen in training. Using frozen CLIP and CLAP encoders, gaps estimated from COCO and Clotho, and 2,976 held-out VGGSound clips, bridging retrieves far above chance, and gap correction raises image→audio class-level recall@10 from 0.19 to 0.25. Nearly all of the gain comes from correcting the query modality, as a simple score decomposition predicts, whereas audio→image retrieval, with the smaller gap, barely changes. A predictor built from text-paired data alone recovers the image→audio trend but overestimates its size about twofold and fails for audio→image. A bridge is worth roughly 30–300 directly paired examples, and fine-tuning it beats training from scratch at every size tested (up to 1,488 pairs). A triangle bound on bridged distance is vacuous here, since error is dominated by per-item residual and text-anchor mismatch rather than the gap. Results are for a single encoder pair.
+
+Bridged alignment links modalities that were never paired directly by aligning each to a shared text anchor, but when it breaks down is poorly understood. We study one known source of error, the modality gap, as a controlled variable: each modality is shifted toward its text anchor by an estimated gap vector scaled by a strength $\lambda$, and retrieval is measured on image–audio pairs never seen in training. Using frozen CLIP and CLAP encoders, gaps estimated from COCO and Clotho, and 2,976 held-out VGGSound clips, bridging retrieves far above chance, and gap correction raises image→audio class-level recall@10 from 0.19 to 0.25. About 85\% of the gain comes from correcting the query modality, as a simple score decomposition predicts, whereas audio→image retrieval barely changes. A predictor built from text-paired data alone recovers the image→audio trend but overestimates its size by up to about twofold and fails for audio→image, and its margins are too optimistic. A bridge is worth roughly 60--220 directly paired examples when training and test classes overlap and 860--1{,}500 when they do not, and fine-tuning it beats training from scratch at every size tested. The gain did not reproduce on a larger, pre-registered evaluation (7{,}726 clips, three encoder configurations) whose bridge used heads trained on image--caption and audio--caption pairs. Training such heads on the same data and evaluating on the same clips removes the gain as well, so gap correction helps a bridge built from text alone but not one trained on the modalities themselves, where hubness correction does better.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Humans use language to connect what they see, hear and know. AI, by contrast, has grown up in pieces: vision, speech and language are usually built as separate systems, each trained on its own kind of data. Language offers a common ground that could join them. Pairs of text with one other kind of data are plentiful (photos with captions, sound clips with descriptions), whereas pairs that connect two non-text modalities directly (sounds with images, video with depth) are rare. \emph{Bridging} avoids the need for such pairs. Each modality is aligned to a shared anchor, which is images in ImageBind \citep{girdhar2023imagebind}, language in LanguageBind \citep{zhu2024languagebind} and text in C-MCR \citep{wang2023cmcr}, and alignment between modalities that were never paired directly is expected to emerge. If such bridges are reliable, a single language-centered system can link many kinds of data without paired examples for every combination, and new senses can be added one at a time, much as a person learns new words, instead of retraining everything together. Knowing when the bridge breaks, and how much accuracy it costs, is therefore a step toward more general multimodal AI.
+
+This works surprisingly well, but it is not well understood why or where it fails. Bridging chains two alignments, so every imperfection in either one is inherited by the emergent pair. One known imperfection is the \emph{modality gap}: contrastively trained encoders place different modalities in separate regions of the shared space, even when paired items are semantically matched \cite{liang2022mind}. Prior work reports end-task gains after reducing the gap \cite{liang2022mind,zhang2024c3,wang2023cmcr}, but these works do not predict in advance whether correction will help a given pair of modalities, do not distinguish the two directions of retrieval, and do not measure how many directly paired examples a bridge is worth.
+
+We address these three questions. We use a simple mean shift toward the text anchor as a measuring instrument rather than as a contribution: varying its strength $\lambda$ turns the gap into a controlled variable, so a single pair of encoders yields a whole curve of retrieval quality against the remaining gap. Our contributions are:
+\begin{enumerate}
+\item \textbf{Asymmetry.} A score decomposition shows that the gap affects emergent retrieval asymmetrically: correcting the query modality acts as a per-candidate bias, while correcting the candidate modality leaves the ranking essentially unchanged. About 85\% of the image$\rightarrow$audio gain comes from the query side.
+\item \textbf{A predictor from text-paired data.} A simulation built from text-paired data alone predicts the sign and size of the change in recall. It recovers the image$\rightarrow$audio trend but overestimates its size by up to about twofold and fails for audio$\rightarrow$image.
+\item \textbf{The value of a bridge.} We measure how many directly paired examples a bridge is worth, and find that this depends strongly on whether the test classes appear in direct training; as an initialization, the bridge beats training from scratch at every size we test (Section 5.5). 
+\item \textbf{When correction helps.} On a larger, pre-registered evaluation whose bridge was trained on image--caption and audio--caption pairs, correction gave no meaningful gain and hubness correction did better (Section~5.6). Training such heads on the same data removes the gain on the same clips, so whether correction helps depends on how the bridge was trained (Section~5.7).
+\end{enumerate}
+The main experiments use a single encoder pair (CLIP and CLAP); \cref{sec:limits} discusses what this does and does not support.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  m/.style={draw, rounded corners=2pt, minimum width=8.5mm, minimum height=4.5mm, inner sep=1pt},
+  t/.style={m, fill=black!8},
+  link/.style={-{Latex[length=1.6mm]}, thick},
+  emer/.style={dashed, thick, red!70!black}]
+% co-embedding
+\node[t] (t1) at (0,1.0) {text};
+\node[m] (i1) at (-0.6,0) {image};
+\node[m] (a1) at (0.6,0) {audio};
+\draw[thick] (t1)--(i1); \draw[thick] (t1)--(a1); \draw[thick] (i1)--(a1);
+\node at (0,-0.65) {\textbf{co-embedding}};
+\node[align=center, text width=24mm] at (0,-1.1) {all pairs, one joint\\training run};
+% sequential
+\node[m] (i2) at (2.45,1.0) {image};
+\node[t] (t2) at (2.45,0.35) {caption};
+\node[m] (a2) at (2.45,-0.3) {audio};
+\draw[link] (i2)--(t2); \draw[link] (t2)--(a2);
+\node at (2.45,-0.65) {\textbf{sequential}};
+\node[align=center, text width=24mm] at (2.45,-1.1) {convert to text,\\then search};
+% bridging
+\node[t] (t3) at (4.9,1.0) {text};
+\node[m] (i3) at (4.3,0) {image};
+\node[m] (a3) at (5.5,0) {audio};
+\draw[thick] (t3)--(i3); \draw[thick] (t3)--(a3); \draw[emer] (i3)--(a3);
+\node at (4.9,-0.65) {\textbf{bridging}};
+\node[align=center, text width=24mm] at (4.9,-1.1) {text pairs only;\\image--audio emerges};
+\end{tikzpicture}
+\caption{Three ways to connect modalities through text. Co-embedding trains all modalities together on jointly paired data, sequential methods convert one modality to text and feed the text onward, and bridging aligns each modality to the text space separately so that audio--image alignment emerges (dashed). We study bridging.}
+\label{fig:strategies}
+\end{figure}
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Bridging.} ImageBind \cite{girdhar2023imagebind} shows that pairing every modality with images is enough to produce emergent alignment among the others, and LanguageBind \cite{zhu2024languagebind} does the same with a frozen language encoder as the anchor. C-MCR \cite{wang2023cmcr} connects two pre-trained contrastive spaces through a shared modality without new paired data, for example CLIP and CLAP linked through text for audio-visual retrieval. EBind \citep{broadbent2025ebind} binds five modalities with one encoder per modality and curated data, and BrokenBind \citep{huang2026brokenbind} binds modalities drawn from different datasets that share only one pivot modality, the setting our bridges also operate in.
+
+\textbf{The modality gap.} \citet{liang2022mind} analyze the modality gap in contrastive models, showing that it persists after training and that changing it can affect downstream performance. C3 \cite{zhang2024c3} describes the geometry of contrastive spaces as a modality gap plus alignment noise, and closes the gap by subtracting each modality's mean embedding, which lets cross-modal tasks be learned from data in one modality only. C-MCR adds a loss that pulls modalities together inside each space.
+
+\textbf{Strategies for connecting modalities through text.} These fall into three families (Figure~\ref{fig:strategies}): co-embedding, sequential (convert one modality to text, then feed the text onward), and bridging. We study bridging and compare it with co-embedding. Sequential captioning pipelines are left out, because they mostly measure caption quality rather than embedding geometry.
+
+\textbf{What is left open.} Each of these works reports end-task results after correcting the gap. We ask when, and by how much, correction helps. Our shift is close to C3's collapse step, adapted to bridging by shifting toward the text anchor rather than centering each modality.
+
+\section{Setup and Analysis}
+\label{sec:method}
+
+\subsection{Bridging and notation}
+
+Let $A$ and $B$ be two modalities with no direct pairing, and $T$ an anchor modality (text). Let $f_A$, $f_B$ be encoders for $A$ and $B$, and $g$ the text encoder, all mapping to unit vectors in a shared space. Training data are pairs $(a,t)$ and $(b,t')$, never $(a,b)$. We write $x=f_A(a)$, $y=f_B(b)$, and $z=g(t)$.
+
+\subsection{Error decomposition and the bridge bound}
+
+Let the alignment error of modality $A$ be $\varepsilon_A=\mathbb{E}\,d(f_A(a),g(t))$, and similarly $\varepsilon_B$. For a test pair $(a,b)$ that describes the same content, with captions $t$ and $t'$, the triangle inequality gives
+\begin{equation}
+d(f_A(a),f_B(b)) \le \varepsilon_A + \delta_T + \varepsilon_B,
+\label{eq:bridge-bound}
+\end{equation}
+where $\delta_T=d(g(t),g(t'))$ is the distance between the two captions, small when they describe the same thing. This is a worst case: it motivates tracking the gap, but \cref{sec:results-e4} shows that the analogous worst-case bound on rank flips is vacuous here.
+
+For squared Euclidean distance, the error splits as
+\begin{equation}
+\mathbb{E}\|x-z\|^2 = \|\Delta_A\|^2 + \operatorname{tr}\operatorname{Cov}(x-z),
+\label{eq:decomp}
+\end{equation}
+with $\Delta_A=\mathbb{E}[x-z]$. The first term is the modality gap, a constant offset, and the second is the residual that varies from example to example. A simple shift can remove the gap term but not the residual. The same decomposition applies to $B$.
+
+\subsection{Gap correction as an instrument}
+
+We estimate $\Delta_A$ and $\Delta_B$ from the modality--text pairs and form shifted embeddings
+\begin{equation}
+x_\lambda = N(x-\lambda\Delta_A),\qquad y_\lambda = N(y-\lambda\Delta_B),
+\label{eq:shift}
+\end{equation}
+where $N$ renormalizes to the unit sphere. Here $\lambda=0$ is plain bridging and $\lambda=1$ is full correction. Sweeping $\lambda$ makes the gap a controlled variable.
+
+\subsection{Asymmetry of the two retrieval directions}
+
+Before renormalization, the score for $A\rightarrow B$ retrieval expands as
+\begin{equation}
+\begin{aligned}
+s_\lambda(x,y) &= (x-\lambda\Delta_A)\cdot(y-\lambda\Delta_B)\\
+&= x\cdot y-\lambda\,\Delta_A\cdot y\\
+&\quad-\lambda\,x\cdot\Delta_B+\lambda^2\,\Delta_A\cdot\Delta_B.
+\end{aligned}
+\label{eq:score}
+\end{equation}
+For a fixed query $x$, the last two terms are the same for every candidate, so only $-\lambda\Delta_A\cdot y$ can change the ranking. Correcting the candidate modality has no effect, and correcting the query modality acts as a per-candidate bias. Renormalization adds a second effect, through how the shift changes the length of each embedding. The prediction is that $A\rightarrow B$ and $B\rightarrow A$ retrieval respond differently to correction, by amounts governed by $\Delta_A$ and $\Delta_B$ respectively.
+
+\subsection{Predicting the benefit}
+\label{sec:predict}
+
+Consider a query $x$ with correct candidate $y^+$ and a wrong candidate $y^-$, and let $m=x\cdot y^+ - x\cdot y^-$ be the margin. Under query-side correction and ignoring renormalization, the margin becomes $m-\lambda\Delta_A\cdot(y^+-y^-)$. Since $\|y^+-y^-\|\le 2$ for unit vectors, the ranking of this pair survives whenever $\lambda\|\Delta_A\|<m/2$: a query keeps its answer as long as its shift is smaller than half its margin. We use this condition to motivate a prediction made by simulation on text-paired data alone. Queries are real training items of the query modality, and each query's correct candidate is its own caption turned into a stand-in for the unseen partner, $\tilde{y} = \mathcal{N}(z + \Delta_B + r)$, where $\Delta_B$ is the candidate modality's gap and $r$ is a residual resampled from the candidate modality's training pairs. We apply the same shift to this stand-in task (pools of 2{,}976, 10 random draws) and take the predicted change as the change in its recall@10 from $\lambda = 0$. The prediction uses no image--audio pairs, and the held-out pairs are used only to test it.
+
+\subsection{The value of a bridge}
+
+Suppose $n$ directly paired $(a,b)$ examples are added. Define $N^*$ as the number of direct pairs at which a model trained on direct pairs alone matches the bridged model. We estimate $N^*$ for plain and gap-aware bridging.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\textbf{Encoders and bridge.} We use frozen CLIP ViT-B/32 (\texttt{openai/clip-vit-base-patch32}; \citealp{radford2021clip}) for images and frozen LAION-CLAP (\texttt{laion/clap-htsat-unfused}; \citealp{wu2023clap}) for audio. Following the first step of C-MCR \citep{wang2023cmcr}, two MLP projectors (hidden size 1{,}024, output 512) map CLIP and CLAP embeddings into a shared space. They are trained with InfoNCE (temperature 0.07) on captions only: each caption is embedded by both text encoders, and the two projections of the same caption are pulled together. Images and audio never enter training; at test time they pass through the same projectors.
+
+\textbf{Data.} Gaps $\Delta_A$ and $\Delta_B$ are estimated from 25{,}014 captions of the 5{,}000 COCO val2017 images \citep{lin2014coco} and 19{,}195 captions of the 3{,}839 Clotho development clips \citep{drossos2020clotho}, as the mean difference between each item and its own caption, both passed through that modality's projector. Evaluation uses 2{,}976 VGGSound clips \citep{chen2020vggsound} (at most 10 per class, sampled with seed 0), used for evaluation only; each is represented by its frame at 5\,s and its first 10\,s of audio. We report class-level recall@10: a query is a hit if, among its top 10 candidates excluding its exact partner, at least one has the query's VGGSound class. With about 10 clips per class, its chance level is about 0.030. We perform no explicit overlap check; the training captions and evaluation clips come from different sources (COCO images from Flickr and Clotho audio from Freesound, against VGGSound clips from YouTube).
+
+\textbf{Methods compared.}
+\begin{enumerate}
+\item \textbf{Plain bridging} ($\lambda = 0$): images and audio are compared directly in the shared space, with no correction. This is the baseline every other method is measured against.
+\item \textbf{Anchor-shift correction}: each modality is moved toward the text anchor by its estimated gap, $\mathcal{N}(x - \lambda\Delta)$ (Equation~3), applied to the query side, the candidate side or both. We sweep $\lambda$ from 0 to 1.5 to use the gap as a controlled variable rather than to propose a method (Section~5.2).
+\item \textbf{Per-modality centering} in the style of C3: each modality's own mean embedding is subtracted before renormalizing. Unlike the anchor shift, it does not move a modality toward the text, only removes its offset from the origin, so it tests whether the direction of the shift matters (Section~5.1).
+\item \textbf{Direct pairs only}: new image and audio projectors trained from scratch on $n$ real image--audio pairs, with no text. This is what one could do with paired data instead of bridging, and the reference against which we measure what a bridge is worth (Section~5.5).
+\item \textbf{Bridge + $n$}: the bridged projectors fine-tuned on the same $n$ direct pairs, to test whether the bridge is a useful starting point when some paired data are available (Section~5.5).
+\end{enumerate}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Emergent retrieval}
+\label{sec:results-e1}
+
+\Cref{tab:e1} reports retrieval on the 2,976 held-out VGGSound pairs. Plain bridging retrieves far above chance: instance-level R@10 is 0.047 for image$\rightarrow$audio and 0.076 for audio$\rightarrow$image, against 0.003 for random ranking ($10/2{,}976$). Chance class-level R@10 is about 0.030. Full anchor-shift correction raises image$\rightarrow$audio class-level R@10 from 0.190 to 0.251, but moves audio$\rightarrow$image only from 0.275 to 0.281. C3-style centering gives 0.253 and 0.295: it matches the shift for image$\rightarrow$audio and is somewhat higher for audio$\rightarrow$image. 
+\begin{table}[t]
+\caption{Emergent retrieval on 2,976 held-out VGGSound pairs. cls@10 is class-level recall@10 and R@10 is instance-level recall@10. Gaps on the text-paired data: $\|\Delta_A\| = 0.53$ ($\operatorname{tr}\operatorname{Cov} = 1.11$) for images and $\|\Delta_B\| = 0.38$ ($\operatorname{tr}\operatorname{Cov} = 1.23$) for audio, so the constant offset accounts for about 20\% and 11\% of the mean squared item--caption distance.}
+\label{tab:e1}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Image$\rightarrow$audio} & \multicolumn{2}{c}{Audio$\rightarrow$image}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & cls@10 & R@10 & cls@10 & R@10 \\
+\midrule
+Plain ($\lambda=0$)   & 0.190 & 0.047 & 0.275 & 0.076 \\
+Shift ($\lambda=1$)   & 0.251 & 0.072 & 0.281 & 0.075 \\
+Centering (C3)        & 0.253 & 0.073 & 0.295 & 0.079 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\subsection{The gap dial and asymmetry}
+\label{sec:results-e2}
+
+We sweep $\lambda$ from 0 to 1.5 under three conditions: correcting only the query modality, only the candidate modality, or both. Figure~2 shows the full sweep, and Table~2 gives the change in class-level R@10 at $\lambda = 1$ with 95\% intervals. Intervals are paired bootstrap 95\% intervals over queries: the per-query change in hit or miss is resampled 1{,}000 times, with the same resamples for every comparison, and the 2.5th and 97.5th percentiles are reported. Table~4 in the appendix lists every value of $\lambda$.
+
+
+For image$\rightarrow$audio, correcting the query side alone gives $+0.052$ and correcting both sides gives $+0.061$, whereas correcting only the candidate side gives $+0.004$ with an interval that includes zero. Query-side correction therefore accounts for about 85\% of the two-sided gain, in line with \cref{eq:score}. The gain peaks near $\lambda=1$ and falls at $\lambda=1.5$ ($+0.038$ for both sides).
+
+For audio$\rightarrow$image, correction does little. Correcting both sides gives $+0.005$ at $\lambda=1$ (interval $[-0.008, 0.019]$), with a best value of $+0.011$ at $\lambda=0.5$ ($[0.002, 0.020]$). Query-only correction hurts at large $\lambda$, with $-0.017$ at $\lambda=1.25$ and $-0.020$ at $\lambda=1.5$.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{dial_A.pdf}
+\caption{Change in class-level R@10 (percentage points) as $\lambda$ varies from 0 to 1.5, for each side corrected and both directions, with 95\% intervals.}
+\label{fig:dial}
+\end{figure}
+
+\begin{table}[t]
+\caption{Change in class-level R@10 at $\lambda=1$ relative to $\lambda=0$, with 95\% intervals.}
+\label{tab:e2}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{llcc}
+\toprule
+Direction & Corrected & $\Delta$ cls@10 & Interval \\
+\midrule
+Image$\rightarrow$audio & Query     & $+0.052$ & $[0.038, 0.066]$ \\
+                        & Candidate & $+0.004$ & $[-0.004, 0.012]$ \\
+                        & Both      & $+0.061$ & $[0.048, 0.075]$ \\
+\midrule
+Audio$\rightarrow$image & Query     & $-0.007$ & $[-0.019, 0.007]$ \\
+                        & Candidate & $-0.004$ & $[-0.014, 0.005]$ \\
+                        & Both      & $+0.005$ & $[-0.008, 0.019]$ \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\subsection{Prediction from text-paired data}
+The predictor of Section~3.5 forecasts the change in instance-level R@10 from text-paired data alone. Table~3 compares predictions with observations at $\lambda = 1$.
+
+For image$\rightarrow$audio it recovers the trend. Across the 18 points (three conditions, six values of $\lambda$) the Spearman correlation between predicted and observed change is 0.88, and all 12 query-only and two-sided points are correctly signed and significant. It overestimates the size of the effect, by a factor of 1.3 to 2.1 for query-only correction and 1.3 to 1.9 for two-sided correction. For audio$\rightarrow$image it fails: the correlation is about zero, and it predicts a gain of $+1.4$ points for query-only correction at $\lambda = 1$ where the observed change is $+0.03$. Over all 36 points the Spearman correlation is 0.53. Of the 13 points whose intervals exclude zero, 12 are correctly signed; the exception is audio$\rightarrow$image query-only at $\lambda = 1.5$, where a gain is predicted and a loss of 0.9 points is observed.
+
+The predictor also says that correcting only the candidate side should hurt slightly. We do not observe this: candidate-only changes are near zero and none is significant.
+
+A diagnostic variant first shifts the simulated queries and candidates by the offset between the unlabeled VGGSound mean and the training mean of each modality. Because it uses test-set vectors it is not text-only. It reduces the overestimate (predicted-to-observed ratio about 1.0 to 1.5 for $\lambda \le 1.25$) but ranks image$\rightarrow$audio points slightly worse (Spearman 0.81 against 0.88), so dataset offset explains part of the size error but not the ranking.
+
+\begin{table}[t]
+\caption{Predicted and observed change in R@10 (points) at $\lambda=1$.}
+\label{tab:e3}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{llcc}
+\toprule
+Direction & Corrected & Predicted & Observed \\
+\midrule
+Image$\rightarrow$audio & Query     & $+4.24$ & $+2.02$ \\
+                        & Candidate & $-0.75$ & $+0.20$ \\
+                        & Both      & $+4.03$ & $+2.55$ \\
+\midrule
+Audio$\rightarrow$image & Query     & $+1.42$ & $+0.03$ \\
+                        & Candidate & $-0.39$ & $+0.24$ \\
+                        & Both      & $+1.65$ & $-0.10$ \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\subsection{Margin check}
+\label{sec:results-e4}
+
+We check the survival condition with query-only correction in both directions. The worst-case bound $2\lambda\|\Delta_q\|$, where $\Delta_q$ is the query modality's gap, is uninformative: it is 0.38 at $\lambda = 0.5$ and 0.76 at $\lambda = 1$ for audio$\rightarrow$image, and 0.53 and 1.05 for image$\rightarrow$audio, exceeding the margin of 96--100\% of queries, so it cannot say which queries will flip. The actual score shifts are far smaller, with medians of 0.019 and 0.037 for audio$\rightarrow$image and 0.041 and 0.083 for image$\rightarrow$audio.
+
+Flips do concentrate where the margin is small. At $\lambda = 0.5$, 60\% (audio$\rightarrow$image) and 62\% (image$\rightarrow$audio) of hit-to-miss flips fall in the smallest-margin fifth of hits (20\% under a uniform spread), and all miss-to-hit flips fall in the smallest-margin fifth of misses. The directions differ in balance: for image$\rightarrow$audio, correction gains far more hits than it loses (61 against 13 at $\lambda = 0.5$; 108 against 48 at $\lambda = 1$), whereas for audio$\rightarrow$image gains and losses roughly cancel (27 against 42; 65 against 64), matching the net changes in Section~5.2. Predicted flip rates track actual ones for hits but are about twice too high for misses (audio$\rightarrow$image: 0.109 against 0.049 at $\lambda = 0.5$ and 0.254 against 0.116 at $\lambda = 1$; image$\rightarrow$audio: 0.243 against 0.107 and 0.456 against 0.173). Predicting each query's status after correction is no better than predicting no change (audio$\rightarrow$image: 0.977 against 0.977 and 0.942 against 0.957; image$\rightarrow$audio: 0.961 against 0.975 and 0.874 against 0.948).
+
+The caption-proxy margins do not agree with the true margins. The proxy hit rate is 0.249 for image$\rightarrow$audio and 0.298 for audio$\rightarrow$image, against true rates of 0.047 and 0.076. The synthetic margins used by the predictor are closer (0.105 and 0.155) but still about twice the true rate, and adding an offset only slightly reduces the gap (0.092 and 0.147). This is the same factor as the predictor's overestimate in Section~5.3. It is consistent with the optimistic margins being a cause, but we have not tested that.
+
+\subsection{Bridge value}
+\label{sec:results-e5}
+
+We train direct models on $n$ image--audio pairs and compare them with the bridged model, with and without fine-tuning on the same $n$ pairs. Results average 6 runs (three random two-fold splits). In the random split the clips are divided at random, so training and test share classes; in the class split whole classes are assigned to one half, so test classes are unseen in training, and both halves are trimmed to the same size. Direct models train for 300 steps (learning rate $10^{-3}$); fine-tuning runs 100 steps ($10^{-4}$); both use weight decay $10^{-2}$, batch 256 and temperature 0.07. We estimate $N^*$ by interpolating the mean direct-training curve at the bridged model's class-level R@10.
+
+With the random split, plain bridging matches direct training at about 60 pairs for image$\rightarrow$audio and about 160 for audio$\rightarrow$image, and corrected bridging at about 190 and 220. With the class split, which removes the advantage that direct models get from seeing the test classes, the bridge is worth much more: about 860 and 1{,}280 pairs for plain bridging, and about 1{,}480 or more for corrected bridging. The random-split runs used $n \in \{10, 100, 1{,}000, 1{,}488\}$, so its $N^*$ is interpolated over a coarse grid.
+
+Fine-tuning the bridge beats training from scratch at every $n$ for class-level R@10 and R@10, in both directions and both splits. At R@1 this does not hold in the random split: direct training ties or leads from $n=1{,}000$ upward.
+
+\subsection{Replication on a larger evaluation}
+We ran a second, pre-registered evaluation with a different bridge: projection heads trained on image--caption pairs (COCO train2017) and audio--caption pairs (AudioCaps), 7{,}726 VGGSound test-split clips scored by instance-level recall@10 over pools of 1{,}000, three encoder configurations (CLIP B/32 with a trained head, B/32 in its native image space, and L/14 with a trained head, each with LAION-CLAP), and three seeds. Every hypothesis was committed before it was run, and the main claims were re-tested on a fresh holdout of 3{,}000 VGGSound train-split clips.
+
+The gain did not reproduce. At $\lambda = 1$, query-only correction changed image$\rightarrow$audio R@10 by $+0.02$, $-1.07$ and $+0.13$ points on the three configurations, and correcting both sides by $+0.03$, $-0.51$ and $+0.21$. For audio$\rightarrow$image, correcting both sides lowered R@10 by 0.9 to 1.4 points on all three configurations, and query-only correction lowered it by 1.1 and 1.3 points on two and raised it by 0.25 on the native-image configuration. Candidate-only changes stayed within $\pm 0.12$ points, consistent with the asymmetry result. On the fresh holdout, the more of the gap a setting closed, the more recall it lost (Spearman 0.80).
+
+A second correction, chosen on a development split, removes part of each modality's mean and its 30 strongest principal directions. It helped on 4 of 6 test curves (mean $+0.37$ points), missing its pre-registered target of $+0.5$, and gained $+0.65$ on the holdout. Hubness correction (CSLS) did better on every curve ($+0.4$ to $+3.1$ points on the holdout), and the projection added nothing on top of it (mean $-0.04$).
+
+Two forecasting rules were pre-registered, each re-running the sweep on training data only: P1 simulates each partner as its caption plus the gap plus a random residual, like the predictor of Section 3.5, and P2 uses the real training item of the other modality whose caption is most similar. On the test curves P1 missed its criteria (sign accuracy 0.66 against 0.70 for always predicting a drop; Spearman 0.34), while P2 reached 0.86 and 0.72. On the fresh holdout, P2 reached 0.77, P1 0.68, and a one-line rule predicting a loss proportional to $\lambda\|\Delta\|$ reached 0.79.
+
+\subsection{Isolating the cause}
+The two evaluations differ in bridge, metric, caption data and clips at once. To isolate the bridge, we trained heads with the larger evaluation's recipe (images and audio each mapped to the CLIP text space with InfoNCE, temperature 0.05, three seeds) on the same COCO and Clotho pairs, and evaluated both bridges on the same 2{,}976 clips with instance-level R@10. The text-only bridge reproduces Table~3: correction raises image$\rightarrow$audio R@10 by 2.0 points (query only) and 2.6 points (both sides). With trained heads the gain disappears: no setting changes image$\rightarrow$audio R@10 significantly (at most $+0.18$ points), and query-only correction lowers audio$\rightarrow$image R@10 by 0.6 points at $\lambda = 1$ (interval $[-1.2, -0.03]$) and by 1.3 at $\lambda = 1.5$. The trained heads' gaps ($\|\Delta_A\| = 0.68$, $\|\Delta_B\| = 0.83$) match the larger evaluation's, and their plain R@10 (about 0.105 in both directions) exceeds the text-only bridge even after correction (0.072). Gap correction therefore helps a bridge that never saw the non-text modalities, and recovers only part of what training on them provides directly.
+
+\section{Discussion and Limitations}
+\label{sec:limits}
+
+The gap's effect depends on how the bridge was trained. With a bridge trained on captions alone, correction raises image$\rightarrow$audio retrieval (Section~5.2); with heads trained on image--caption and audio--caption pairs it does not, both in a larger evaluation (Section~5.6) and on the same clips, captions and metric (Section~5.7). A text-only bridge carries the full CLIP image--text and CLAP audio--text gaps into the shared space, so the shift removes an offset that training never addressed. Heads trained on the non-text modalities leave a smaller offset that is part of a geometry already optimized for matching, and removing it does not help and can cost recall . The asymmetry result holds for both kinds of bridge, since it follows from Equation~(4). For trained heads, hubness correction gives larger gains than the gap shift, so for such bridges the gap is a secondary lever.
+
+The main experiments use a single encoder pair and a single evaluation set, so they cannot say how the findings change across encoders with different gap-to-residual ratios. The predictor is only partly successful: it recovers the image$\rightarrow$audio trend but overestimates its size by up to about twofold, and it fails for audio$\rightarrow$image. Its margins are optimistic, with a hit rate about twice the true one, which is consistent with the overestimate but not shown to cause it. The bridge-value estimate depends strongly on whether test classes appear in direct training (\cref{sec:results-e5}). The isolation experiment trains heads on only 5{,}000 images and 3{,}839 audio clips and measures instance-level recall only, so it shows that the bridge's training is enough to remove the gain, not that metric and data play no part.
+
+\textbf{Relation to general AI.} We began from the idea that language can let an AI connect its senses the way people do, adding new ones one at a time instead of retraining everything together. Our results support a version of that idea. A sense bridged through text is usable with no cross-sense data and is worth tens to over a thousand paired examples, and it is a better starting point than training from scratch when paired data do arrive. Whether correcting the gap helps depends on how the bridge was trained, and its effect can be partly forecast from text-paired data alone, so a system could judge in advance whether a newly added sense needs correction. Testing these claims inside a decision loop, such as an agent that must find the scene matching a sound and a goal stated in text, is a natural next step.
+
+
+\bibliography{references}
+\bibliographystyle{icml2025}
+
+
+% ===================== Appendix A (replaces the placeholder section) =====================
+% Needs \usepackage{booktabs} in the preamble (the ICML template already loads it).
+\appendix
+\section{Additional Results}
+\label{app:additional}
+
+\textbf{Implementation details.} The projectors are two-layer MLPs (hidden size 1{,}024, GELU, output 512) trained with symmetric InfoNCE (temperature 0.07) for 100 epochs with AdamW (learning rate $3\times10^{-4}$, batch 1{,}024), after removing duplicate captions and holding out 5\% of captions for validation. Embeddings are L2-normalized before projection, and audio is cropped to its first 10\,s at 48\,kHz. The gap dial uses $\lambda \in \{0, 0.25, \dots, 1.5\}$. Intervals are paired bootstrap 95\% intervals over queries (1{,}000 resamples, the same resamples for every comparison). For the bridge-value experiment, direct models train for 300 steps (learning rate $10^{-3}$) and fine-tuning runs 100 steps ($10^{-4}$), both with AdamW, weight decay $10^{-2}$, batch 256 and temperature 0.07, over 6 runs (3 random two-fold splits). For the isolation experiment (Section~5.7), image and audio heads (two-layer MLPs, hidden size 1{,}024, output 512) map CLIP image and CLAP audio embeddings to the CLIP text space. They are trained with InfoNCE (temperature 0.05) for 20 epochs (batch 1{,}024, learning rate $10^{-3}$ with a cosine schedule, weight decay $10^{-4}$), using one random caption per item per epoch, and the epoch with the best retrieval on 5\% held-out items is kept; three seeds. Their gap is the mean of $h(x) - z$ over training pairs, with the caption vector $z$ fixed.
+
+\textbf{Seeds.} Sections 5.1--5.4 use a single trained bridge, so their uncertainty is reported as bootstrap intervals over queries rather than across seeds. The bridge-value experiment has 6 runs; Table~\ref{tab:e5runs} reports their mean and standard deviation.
+
+\begin{table*}[t]
+\caption{Full gap-dial sweep on the 2{,}976 held-out VGGSound pairs. For each condition: class-level R@10, its change from $\lambda=0$ with a paired bootstrap 95\% interval, and instance-level R@10.}
+\label{tab:sweep}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}c ccc ccc ccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Query only} & \multicolumn{3}{c}{Candidate only} & \multicolumn{3}{c}{Both} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+$\lambda$ & cls@10 & $\Delta$ cls@10 [95\% CI] & R@10 & cls@10 & $\Delta$ cls@10 [95\% CI] & R@10 & cls@10 & $\Delta$ cls@10 [95\% CI] & R@10 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Image$\rightarrow$audio}}\\
+0.00 & 0.190 & -- & 0.047 & 0.190 & -- & 0.047 & 0.190 & -- & 0.047 \\
+0.25 & 0.215 & $+$0.026 [$+$0.018, $+$0.033] & 0.057 & 0.194 & $+$0.004 [0.000, $+$0.009] & 0.047 & 0.217 & $+$0.028 [$+$0.021, $+$0.036] & 0.057 \\
+0.50 & 0.230 & $+$0.041 [$+$0.031, $+$0.051] & 0.063 & 0.196 & $+$0.006 [0.000, $+$0.012] & 0.048 & 0.233 & $+$0.043 [$+$0.033, $+$0.053] & 0.062 \\
+0.75 & 0.241 & $+$0.052 [$+$0.039, $+$0.065] & 0.066 & 0.195 & $+$0.006 [$-$0.002, $+$0.013] & 0.049 & 0.248 & $+$0.058 [$+$0.046, $+$0.071] & 0.066 \\
+1.00 & 0.241 & $+$0.052 [$+$0.038, $+$0.066] & 0.067 & 0.194 & $+$0.004 [$-$0.004, $+$0.012] & 0.049 & 0.251 & $+$0.061 [$+$0.048, $+$0.075] & 0.072 \\
+1.25 & 0.242 & $+$0.053 [$+$0.038, $+$0.069] & 0.068 & 0.194 & $+$0.004 [$-$0.004, $+$0.012] & 0.048 & 0.249 & $+$0.059 [$+$0.045, $+$0.075] & 0.070 \\
+1.50 & 0.230 & $+$0.040 [$+$0.025, $+$0.056] & 0.066 & 0.196 & $+$0.006 [$-$0.002, $+$0.015] & 0.049 & 0.228 & $+$0.038 [$+$0.022, $+$0.055] & 0.067 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Audio$\rightarrow$image}}\\
+0.00 & 0.275 & -- & 0.076 & 0.275 & -- & 0.076 & 0.275 & -- & 0.076 \\
+0.25 & 0.277 & $+$0.001 [$-$0.006, $+$0.008] & 0.074 & 0.278 & $+$0.003 [$-$0.002, $+$0.008] & 0.075 & 0.282 & $+$0.007 [$+$0.001, $+$0.013] & 0.075 \\
+0.50 & 0.277 & $+$0.001 [$-$0.008, $+$0.010] & 0.071 & 0.278 & $+$0.002 [$-$0.005, $+$0.009] & 0.074 & 0.287 & $+$0.011 [$+$0.002, $+$0.020] & 0.077 \\
+0.75 & 0.275 & 0.000 [$-$0.012, $+$0.011] & 0.075 & 0.275 & $-$0.001 [$-$0.009, $+$0.008] & 0.076 & 0.283 & $+$0.007 [$-$0.005, $+$0.019] & 0.078 \\
+1.00 & 0.268 & $-$0.007 [$-$0.019, $+$0.007] & 0.076 & 0.271 & $-$0.004 [$-$0.014, $+$0.005] & 0.078 & 0.281 & $+$0.005 [$-$0.008, $+$0.019] & 0.075 \\
+1.25 & 0.258 & $-$0.017 [$-$0.031, $-$0.003] & 0.073 & 0.268 & $-$0.007 [$-$0.018, $+$0.003] & 0.075 & 0.273 & $-$0.002 [$-$0.016, $+$0.012] & 0.075 \\
+1.50 & 0.255 & $-$0.020 [$-$0.036, $-$0.005] & 0.067 & 0.269 & $-$0.006 [$-$0.018, $+$0.004] & 0.076 & 0.266 & $-$0.009 [$-$0.024, $+$0.007] & 0.071 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Value of a bridge: class-level R@10 (mean $\pm$ standard deviation over 6 runs: 3 random two-fold splits) for direct training and for the bridge fine-tuned on $n$ direct pairs, with the zero-shot bridge for reference.}
+\label{tab:e5runs}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll r cc cc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Image$\rightarrow$audio} & \multicolumn{2}{c}{Audio$\rightarrow$image} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Split & Model & $n$ & mean & sd & mean & sd \\
+\midrule
+random & bridge, plain & -- & 0.188 & 0.006 & 0.252 & 0.007 \\
+ & bridge, corrected & -- & 0.241 & 0.008 & 0.272 & 0.008 \\
+ & direct & 10 & 0.099 & 0.018 & 0.101 & 0.019 \\
+ & direct & 100 & 0.213 & 0.021 & 0.226 & 0.022 \\
+ & direct & 1{,}000 & 0.316 & 0.018 & 0.360 & 0.016 \\
+ & direct & 1{,}488 & 0.380 & 0.015 & 0.421 & 0.010 \\
+ & bridge + $n$ & 10 & 0.226 & 0.006 & 0.262 & 0.010 \\
+ & bridge + $n$ & 100 & 0.292 & 0.008 & 0.303 & 0.013 \\
+ & bridge + $n$ & 1{,}000 & 0.456 & 0.013 & 0.486 & 0.012 \\
+ & bridge + $n$ & 1{,}488 & 0.479 & 0.009 & 0.519 & 0.012 \\
+\midrule
+class & bridge, plain & -- & 0.295 & 0.017 & 0.385 & 0.011 \\
+ & bridge, corrected & -- & 0.357 & 0.009 & 0.401 & 0.016 \\
+ & direct & 10 & 0.137 & 0.036 & 0.138 & 0.033 \\
+ & direct & 30 & 0.187 & 0.027 & 0.192 & 0.038 \\
+ & direct & 100 & 0.241 & 0.033 & 0.261 & 0.028 \\
+ & direct & 200 & 0.263 & 0.032 & 0.300 & 0.028 \\
+ & direct & 300 & 0.266 & 0.028 & 0.302 & 0.032 \\
+ & direct & 500 & 0.264 & 0.020 & 0.309 & 0.028 \\
+ & direct & 1{,}000 & 0.303 & 0.018 & 0.359 & 0.020 \\
+ & direct & 1{,}484 & 0.351 & 0.015 & 0.401 & 0.021 \\
+ & bridge + $n$ & 10 & 0.336 & 0.036 & 0.387 & 0.027 \\
+ & bridge + $n$ & 30 & 0.353 & 0.029 & 0.400 & 0.024 \\
+ & bridge + $n$ & 100 & 0.370 & 0.023 & 0.413 & 0.020 \\
+ & bridge + $n$ & 200 & 0.388 & 0.017 & 0.433 & 0.015 \\
+ & bridge + $n$ & 300 & 0.419 & 0.026 & 0.462 & 0.022 \\
+ & bridge + $n$ & 500 & 0.467 & 0.019 & 0.521 & 0.023 \\
+ & bridge + $n$ & 1{,}000 & 0.519 & 0.014 & 0.574 & 0.018 \\
+ & bridge + $n$ & 1{,}484 & 0.541 & 0.018 & 0.599 & 0.026 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\end{document}
