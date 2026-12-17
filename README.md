@@ -51,7 +51,7 @@ The headline image→audio gain does not reproduce on the larger evaluation, so 
 ├── paper/
 │   ├── dial_the_gap.tex      # ICML 2025 format
 │   ├── references.bib
-│   └── figs/                 # dial_A.pdf, dial_B.pdf, e5_A.pdf, e5_B.pdf
+│   └── figs/                 
 ├── README.md
 └── ...                       
 ```
